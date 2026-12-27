@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import {verifyAppendixSource} from './appendix-source.mjs';
 import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -85,7 +86,7 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
  const sop=read('sop/index.html');
  const names={"mobile-01-source-empty.png": "951a890db83fd3218fb4043f2f064f1cdd44f6367d5c26c2186c161c951570cd", "mobile-02-synthetic-query.png": "a5f8a74c7bf2322bf0d61a2c0a6006d5dfb1c6c1f552b21723050d06f5d7db92", "mobile-02a-query-result.png": "c0e2a91347ad2cfd13936643c8ef80b3d57699673f627aa1e90caae016885c25", "mobile-03-synthetic-overview.png": "a349de5d8fbf97231b0bb0651fd58215c91f95b84577047677802d4e0a5f0125", "mobile-03a-management-actions.png": "db2c5abf7676f3154b3bf4ce1de816765edca5192ff4560deac2141406a69083"};
  const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,3);
+ assert.equal(steps.length,8);
  for(const [,step] of steps){
   assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
   for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
@@ -97,15 +98,15 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(sop.includes('src="assets/'+name+'"'));
  }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,8);
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,70);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,3,18).boxes>=18);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,3,18));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,3,18));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,3,18));
+ assert.ok(verifyGuideSource(sop,root,8,80).boxes>=80);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,80));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,80));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,80));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -115,3 +116,5 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/#queryManagerModal \.modal-scroll-body[^{]*\{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain\}/s);
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
+
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyAppendixSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "欄位上移", "欄位下移", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張合成圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),62);});
