@@ -29,7 +29,8 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await capture('field-down','欄位下移',row.getByRole('button',{name:'下移',exact:true}));await row.getByRole('button',{name:'下移',exact:true}).click();
  await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除',exact:true}));await row.getByRole('button',{name:'刪除',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
- await shot('field-save','套用欄位設定','btnSaveFieldLayout');await click('btnSaveFieldLayout');
+ await shot('field-save','套用欄位設定','btnSaveFieldLayout');
+ const applied=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveFieldLayout');assert.equal((await applied).message(),'欄位設定已更新');
  if(!(await loc('fieldDeleteModal').isVisible()))await click('btnFieldDelete');
  const valueChoice=loc('deleteFieldRows').locator('select').first();await valueChoice.waitFor();
  await capture('field-value','欄位內容下拉選擇',valueChoice);
