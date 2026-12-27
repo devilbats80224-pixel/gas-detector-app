@@ -9,3 +9,5 @@
 手機實測：GitHub Actions run 52096273800、head 3deacc313f58147f1943df94c5431fad72802e8b、macOS Intel / iPhone 13 WebKit、artifact 17970724447（ZIP SHA256 97cd499469f415b499b118dd786a67b8bea5595286eeba90dc62056a8fc3d0bb），五張實際合成截圖；既有三張桌面實測原圖保留，每步以紅框標註。
 
 圖文 SOP：原始桌面與手機合成實測 PNG 不變；以實際截圖像素範圍裁切並以 5px 紅框標註各自操作項目。電腦操作／手機操作直接顯示，手機 375、390、430px 寬度以實際 WebKit 驗證裁切、紅框位置、厚度、可讀尺寸和整頁無橫向溢出；完整原圖可另開。
+
+手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
