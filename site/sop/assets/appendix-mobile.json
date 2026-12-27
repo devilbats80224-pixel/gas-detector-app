@@ -1,0 +1,440 @@
+{
+  "syntheticOnly": true,
+  "appHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+  "records": [
+    {
+      "filename": "appendix-mobile-reset-query.png",
+      "control": "清空查詢 ↻",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        256,
+        56,
+        71,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "a36946f546c6f6ec725ae89b7556c36fd20d7b97cf9d9d16a07fede2a989d627"
+    },
+    {
+      "filename": "appendix-mobile-query-manager.png",
+      "control": "查詢管理",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        56,
+        344,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "6e60d4859a3fb373dd85d42e4b6eb0134be89170af8ae5ab8562fc977d3e7609"
+    },
+    {
+      "filename": "appendix-mobile-query-fields.png",
+      "control": "查詢顯示欄位",
+      "width": 358,
+      "height": 170,
+      "rect": [
+        22,
+        72,
+        314,
+        26
+      ],
+      "portion": "whole",
+      "sha256": "72e199c134643b353153954ac437ee156e4b7a994760a0115aad0b8b2fe1a254"
+    },
+    {
+      "filename": "appendix-mobile-query-font.png",
+      "control": "查詢結果字體大小",
+      "width": 384,
+      "height": 170,
+      "rect": [
+        22,
+        94,
+        340,
+        29
+      ],
+      "portion": "whole",
+      "sha256": "085a35cff0c203640a5d7119e5078220fc39d50ad0c580b387dc9eee551b6e77"
+    },
+    {
+      "filename": "appendix-mobile-query-font-reset.png",
+      "control": "重設字體",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        99,
+        102,
+        72,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "f5d5cfcda51bf9f5ed7192392fbba3d0c3b505495a05f140dee5ed489048dcec"
+    },
+    {
+      "filename": "appendix-mobile-query-close.png",
+      "control": "關閉查詢管理",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        268,
+        10,
+        72,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "7eda1c223155558c06315d8758d7a4f02f85e626d5950a771ad3c186191b6608"
+    },
+    {
+      "filename": "appendix-mobile-add-overview-row.png",
+      "control": "新增空白列",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        33,
+        56,
+        125,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "99b6bf4ecfdbddc668df5be4c8e0a75e41db5851af968f210aec0eb48e9289a8"
+    },
+    {
+      "filename": "appendix-mobile-delete-overview-row.png",
+      "control": "刪除總覽列",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        207,
+        67,
+        57,
+        37
+      ],
+      "portion": "whole",
+      "sha256": "fd7865c7e401caa38cec7a43f5e45f5571c30477ff9a110e27bfdb295951e398"
+    },
+    {
+      "filename": "appendix-mobile-cancel-overview.png",
+      "control": "取消編輯",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        57,
+        344,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "cb02c614bd84029aa63b34bbd94fba265ce59ef2b5570bf0da854dc4fade6b5d"
+    },
+    {
+      "filename": "appendix-mobile-save-overview.png",
+      "control": "儲存總覽編輯",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        57,
+        344,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "4960f3a350115616016f3e9c463c9b09698ab569a90e18127d07d24dffd368c1"
+    },
+    {
+      "filename": "appendix-mobile-field-name.png",
+      "control": "新增欄位名稱",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        55,
+        344,
+        60
+      ],
+      "portion": "whole",
+      "sha256": "1f00cb72cef32c242e93144803aafd70de8071b3f8a3e8996146cf7cdd6bb73c"
+    },
+    {
+      "filename": "appendix-mobile-add-field.png",
+      "control": "新增欄位",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        23,
+        57,
+        107,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "57fe293c4c651298422441e0b44203940449bc2463dd9b52449c77f8752f8bbb"
+    },
+    {
+      "filename": "appendix-mobile-field-up.png",
+      "control": "欄位上移",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        56,
+        344,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "f208bfeecfe88e20eed484b3d6cb3d9f6cf4640883bd0bfee94c2b264410685b"
+    },
+    {
+      "filename": "appendix-mobile-field-down.png",
+      "control": "欄位下移",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        57,
+        344,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "66626391b8d5ba603b5316703469fb8499d8635968a503fdec27301fc081b665"
+    },
+    {
+      "filename": "appendix-mobile-field-remove.png",
+      "control": "刪除欄位",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        57,
+        344,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "4948d2bfb3e641e125c93029a80d51cb93615af07dbf95150889900952170ccc"
+    },
+    {
+      "filename": "appendix-mobile-field-save.png",
+      "control": "套用欄位設定",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        105,
+        103,
+        141,
+        58
+      ],
+      "portion": "whole",
+      "sha256": "2296659d2cdb928b519ee28355fecd96bc298660c8136dfa0cabb6c580cb1df6"
+    },
+    {
+      "filename": "appendix-mobile-field-value.png",
+      "control": "欄位內容下拉選擇",
+      "width": 390,
+      "height": 170,
+      "rect": [
+        10,
+        68,
+        370,
+        35
+      ],
+      "portion": "whole",
+      "sha256": "9259495e4e9c4a5050781dfafcc6c7e23250bfad9af63c7fa2a78ee57a6eef5e"
+    },
+    {
+      "filename": "appendix-mobile-field-delete-value.png",
+      "control": "刪除所選欄位內容",
+      "width": 390,
+      "height": 170,
+      "rect": [
+        10,
+        57,
+        370,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "8af7da35c5f07bde02aa5ac51eccd9c0d8f64f7f90df984bedbd6334967dd94a"
+    },
+    {
+      "filename": "appendix-mobile-field-close.png",
+      "control": "關閉欄位管理",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        268,
+        2,
+        72,
+        16
+      ],
+      "portion": "whole",
+      "sha256": "5c08c0af08b63f82cbf18fe057e46f0efffd32a803c9932e76e0a45729f3bec6"
+    },
+    {
+      "filename": "appendix-mobile-photo-field.png",
+      "control": "照片管理欄位",
+      "width": 390,
+      "height": 170,
+      "rect": [
+        10,
+        65,
+        370,
+        35
+      ],
+      "portion": "whole",
+      "sha256": "6b41919db8b92fe667c7f47f864007fa97371460e72692fb56a7b6c10a0a1b06"
+    },
+    {
+      "filename": "appendix-mobile-photo-target.png",
+      "control": "照片管理項目",
+      "width": 390,
+      "height": 170,
+      "rect": [
+        10,
+        67,
+        370,
+        36
+      ],
+      "portion": "whole",
+      "sha256": "e39994d45a3d81a233736b2ea77ccba93bf7863f9a5a2244911054a6618729e7"
+    },
+    {
+      "filename": "appendix-mobile-photo-display.png",
+      "control": "照片顯示欄位設定",
+      "width": 388,
+      "height": 170,
+      "rect": [
+        22,
+        68,
+        344,
+        35
+      ],
+      "portion": "whole",
+      "sha256": "328d5d386419514a4b9c172518cadd51ad470d68a6e1ca4faf948e2a26aa867c"
+    },
+    {
+      "filename": "appendix-mobile-photo-file.png",
+      "control": "選擇本機圖片檔",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        10,
+        71,
+        277,
+        28
+      ],
+      "portion": "whole",
+      "sha256": "33242feaa935f78ae929569ea5a3d2920200ed659f016363249f550ac4c0baa3"
+    },
+    {
+      "filename": "appendix-mobile-photo-delete.png",
+      "control": "刪除單張合成圖片",
+      "width": 368,
+      "height": 170,
+      "rect": [
+        22,
+        76,
+        324,
+        37
+      ],
+      "portion": "whole",
+      "sha256": "f2cbdd714ac91dc7b4e55839e1e9519599b4765421d49b9664add227debaee67"
+    },
+    {
+      "filename": "appendix-mobile-photo-clear.png",
+      "control": "清除目前項目全部照片",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        10,
+        57,
+        213,
+        57
+      ],
+      "portion": "whole",
+      "sha256": "16be72d54137d4fa0c650b14326850316509869d43c560d1b5a53145d49f79e1"
+    },
+    {
+      "filename": "appendix-mobile-photo-close.png",
+      "control": "關閉照片管理",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        268,
+        2,
+        72,
+        16
+      ],
+      "portion": "whole",
+      "sha256": "471128f9ba051be157daa9f94cf72d121f92bb6989bbf063b3443098bc721b62"
+    },
+    {
+      "filename": "appendix-mobile-viewer-out.png",
+      "control": "圖片縮小",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        151,
+        66,
+        48,
+        38
+      ],
+      "portion": "whole",
+      "sha256": "2dda76dc1fde00ea8735b8e45a3edf8f78c2f81e8b8b69d4f05cdf5b1094f6dd"
+    },
+    {
+      "filename": "appendix-mobile-viewer-in.png",
+      "control": "圖片放大",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        102,
+        96,
+        49,
+        38
+      ],
+      "portion": "whole",
+      "sha256": "bf59010a13e2414888df77a568ce020ee10144e70103491ea39fef3443429394"
+    },
+    {
+      "filename": "appendix-mobile-viewer-range.png",
+      "control": "圖片縮放滑桿",
+      "width": 374,
+      "height": 170,
+      "rect": [
+        22,
+        71,
+        330,
+        29
+      ],
+      "portion": "whole",
+      "sha256": "1fa41b58241f5baaaa72b663b203250d2c3b270487229fd888fc634a57abe649"
+    },
+    {
+      "filename": "appendix-mobile-viewer-reset.png",
+      "control": "圖片縮放重設",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        187,
+        96,
+        61,
+        38
+      ],
+      "portion": "whole",
+      "sha256": "25ff6ed25d2ea4536793196afb5a52d1ba2cca5fc437808f75875034c13fd10a"
+    },
+    {
+      "filename": "appendix-mobile-viewer-close.png",
+      "control": "關閉圖片檢視",
+      "width": 350,
+      "height": 170,
+      "rect": [
+        293,
+        8,
+        49,
+        42
+      ],
+      "portion": "whole",
+      "sha256": "1fbb9bee5eab0785ce88367d91d87f0ab98f62deaec9d98694dc25f14e69c6b8"
+    }
+  ]
+}
