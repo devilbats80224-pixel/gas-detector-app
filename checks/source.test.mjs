@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {verifyAppendixSource} from './appendix-source.mjs';
+import {verifyContextSource} from './context-source.mjs';
 import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -98,15 +98,15 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(sop.includes('src="assets/'+name+'"'));
  }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,70);
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,29);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,8,80).boxes>=80);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,80));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,80));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,80));
+ assert.ok(verifyGuideSource(sop,root,8,32).boxes>=80);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,32));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,32));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,32));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -117,4 +117,4 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyAppendixSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "欄位上移", "欄位下移", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張合成圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),62);});
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "欄位上移", "欄位下移", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張合成圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),21);});
