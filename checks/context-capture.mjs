@@ -10,7 +10,7 @@ export function contextualCapture(page,site,device,publicPreset=null){
   if(!dir||process.env.SOP_CONTEXT_STATES&&!process.env.SOP_CONTEXT_STATES.split(",").includes(name))return;
   assert.match(name,/^[a-z0-9-]+$/);const pending=[...targets];
   while(pending.length){
-   const [first,locator,passive]=pending[0];await locator.waitFor({state:'visible'});if(passive)await locator.locator(passive).first().scrollIntoViewIfNeeded();else await locator.scrollIntoViewIfNeeded();
+   const [first,locator,passive]=pending[0];await locator.waitFor({state:'visible'});if(passive)await locator.locator(passive).first().scrollIntoViewIfNeeded();else{await locator.scrollIntoViewIfNeeded();if(await locator.evaluate(e=>!!e.closest('.modal-card')))await locator.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));}
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const marks=[];
    for(const [control,target,passiveChildren] of [...pending]){
@@ -37,7 +37,10 @@ export function contextualCapture(page,site,device,publicPreset=null){
     },passiveChildren);
     if(rect){marks.push({control,...rect,...(passiveChildren?{passive:true}: {})});pending.splice(pending.findIndex(v=>v[0]===control),1);}
    }
-   assert.ok(marks.some(v=>v.control===first),'actual visible source control '+first);
+   if(!marks.some(v=>v.control===first)){
+    const d=await locator.evaluate(e=>{const r=e.getBoundingClientRect(),m=e.closest('.modal-card'),q=m?.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {rect:[r.left,r.top,r.width,r.height],viewport:[innerWidth,innerHeight],modal:q?[q.left,q.top,q.width,q.height,m.scrollTop,m.clientHeight]:null,hit:h?.id||h?.tagName||null};});
+    assert.fail('actual visible source control '+first+' '+JSON.stringify(d));
+   }
    const filename='context-'+device+'-'+name+'-'+String(records.length+1).padStart(2,'0')+'.png';
    mkdirSync(dir,{recursive:true});const bytes=await page.screenshot({path:resolve(dir,filename),scale:'css',animations:'disabled'});
    const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
