@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 const root = new URL('../site/', import.meta.url);
 const read = name => readFileSync(new URL(name,root),'utf8');
 const extract = text => [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
@@ -43,4 +44,16 @@ test('actual startup code: blank default never persists; original legacy read an
  stored.old=legacy;assert.equal(JSON.stringify(ctx.loadDB()),JSON.stringify(legacy));assert.equal(writes,0);
  hydrated=legacy;await ctx.bootstrapPersistentStorage();
  assert.equal(JSON.stringify(ctx.DB),JSON.stringify(legacy));assert.equal(redraw,3);assert.equal(writes,0);
+});
+
+test('illustrated SOP holds three exact actual synthetic browser figures',()=>{
+ const names=Object.entries({"01-source-empty.png": "f1f771270f4f11ae24ffde9d467240653077ca91b5f2c93089f4f44f21cb87cd", "02-synthetic-query.png": "c6eacef9a1b06f17381281c199f6183332b0a15f36368bd9fbb366ab4a93716e", "03-synthetic-overview.png": "97b6776d2ca2dacce88245b1cd9390d511b1d4395ffcd5c6615cccf6d16148cf"});
+ assert.equal(names.length,3);
+ for(const [name,sha] of names){
+  const bytes=readFileSync(new URL('sop/assets/'+name,root));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),1100);assert.equal(bytes.readUInt32BE(20),900);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.ok(read('sop/index.html').includes('src="assets/'+name+'"'));
+ }
 });
