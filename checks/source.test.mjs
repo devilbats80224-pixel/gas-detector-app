@@ -57,16 +57,27 @@ test('actual startup code: blank default never persists; original legacy read an
  assert.equal(JSON.stringify(ctx.DB),JSON.stringify(legacy));assert.equal(redraw,3);assert.equal(writes,0);
 });
 
-test('illustrated SOP holds three exact actual synthetic browser figures',()=>{
- const names=Object.entries({"01-source-empty.png": "2dea08d71d8d59dbe30b08219190f3f83f5d90cb0b043c6699c70347153942bc", "02-synthetic-query.png": "b5dd5f1d794e3065f4a6e05ceee8769016562f50626aabb37e746aefdd023ee2", "03-synthetic-overview.png": "69ef2cd3aad08eb0f516bf4d6b9f01b410022161a50ce425932be78385454af4"});
- assert.equal(names.length,3);
- for(const [name,sha] of names){
-  const bytes=readFileSync(new URL('sop/assets/'+name,root));
-  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),1100);assert.equal(bytes.readUInt32BE(20),900);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.ok(read('sop/index.html').includes('src="assets/'+name+'"'));
+test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
+ const expected={"desktop":["輸入 1 輸入處","查詢","氣體結果","偵測器結果","CLPX 紙帶結果","備註","可量測其他氣體","紙帶編號輸入處","反查","反查紙帶","反查氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","氣體結果","偵測器結果","CLPX紙帶結果","備註","可量測其他氣體","紙帶編號","反查","反查紙帶","反查氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
+ const pins={desktop:'a292cadf04057573be2c9d141e0225070b89d1af21630089e82fcbaa58bf71d0',mobile:'6b2fb2009bd3b176982c0cbb90aeef0ca0c4505fc77df487cada6395735502af'};
+ const allFiles=[];
+ for(const d of ['desktop','mobile']){
+  const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),pins[d],'exact independently reviewed capture manifest');
+  const m=JSON.parse(bytes);assert.equal(m.syntheticOnly,true);
+  const main=m.records.filter(e=>e.state.startsWith('main-'));
+  if(d==='mobile')for(const state of ['main-result','main-management']){
+   const group=main.filter(e=>e.state===state);assert.equal(group.length,1,'all related controls in one actual mobile context '+state);
+   for(const v of group[0].marks){const [l,t,r,b]=v.clipRect,[x,y,w,h]=v.sourceRect;assert.ok(x>=l-.01&&y>=t-.01&&x+w<=r+.01&&y+h<=b+.01);}
+  }
+  assert.deepEqual(main.flatMap(e=>e.marks.map(v=>v.control)).sort(),expected[d].sort(),'every original primary control in actual '+d+' capture');
+  for(const e of m.records){
+   assert.ok(e.width===(d==='desktop'?1100:390)&&e.height===(d==='desktop'?900:664));
+   allFiles.push(e.filename);
+  }
  }
+ assert.equal(new Set(allFiles).size,allFiles.length,'unique genuine screenshot source per state');
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),allFiles.sort(),'no obsolete duplicate SOP screenshot assets retained');
 });
 
 test('original reverse index follows exact current source owners, not one stale serialized alias',()=>{
@@ -82,31 +93,14 @@ test('original reverse index follows exact current source owners, not one stale 
  assert.ok(Object.values(db.paper2gas).flat().every(name=>Object.hasOwn(original.gases,name)));
 });
 
-test('paired illustrated SOP has exact actual mobile and desktop figures with red boxes for every step',()=>{
- const sop=read('sop/index.html');
- const names={"mobile-01-source-empty.png": "951a890db83fd3218fb4043f2f064f1cdd44f6367d5c26c2186c161c951570cd", "mobile-02-synthetic-query.png": "a5f8a74c7bf2322bf0d61a2c0a6006d5dfb1c6c1f552b21723050d06f5d7db92", "mobile-02a-query-result.png": "c0e2a91347ad2cfd13936643c8ef80b3d57699673f627aa1e90caae016885c25", "mobile-03-synthetic-overview.png": "a349de5d8fbf97231b0bb0651fd58215c91f95b84577047677802d4e0a5f0125", "mobile-03a-management-actions.png": "db2c5abf7676f3154b3bf4ce1de816765edca5192ff4560deac2141406a69083"};
- const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,8);
- for(const [,step] of steps){
-  assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
-  for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
- }
- for(const [name,sha] of Object.entries(names)){
-  const bytes=readFileSync(new URL('sop/assets/'+name,root));
-  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.ok(sop.includes('src="assets/'+name+'"'));
- }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,29);
-});
+
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,8,32).boxes>=80);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,32));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,32));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,32));
+ assert.ok(verifyGuideSource(sop,root,8,31).boxes>=80);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,31));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,31));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,31));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -117,4 +111,4 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "欄位上移", "欄位下移", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張合成圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),21);});
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "欄位上移", "欄位下移", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張合成圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),31);});
