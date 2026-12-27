@@ -6,26 +6,35 @@ import { createHash } from 'node:crypto';
 const root = new URL('../site/', import.meta.url);
 const read = name => readFileSync(new URL(name,root),'utf8');
 const extract = text => [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
-const sources=['index.html','index.single.html'].map(read);
+const sources=['index.single.html'].map(read);
 for(const [i,html] of sources.entries()) test('self-contained script parses '+i,()=>{
  assert.ok(html.includes('<!DOCTYPE html>')||html.toLowerCase().includes('<!doctype html>'));
  assert.doesNotMatch(html,/<script\b[^>]*\bsrc=/i);
- assert.doesNotMatch(html,/data:image\/[^;]+;base64,/i);
  assert.doesNotThrow(()=>new vm.Script(extract(html)));
  assert.ok(read('sop/index.html').includes('網頁操作說明'));
 });
-test('public default contains no undocumented operational records; no cross-app cleanup',()=>{
+test('exact approved original public catalogue and explicit restore; no cross-app cleanup',()=>{
  for(const html of sources){
-  const preset=JSON.parse(html.match(/const PRESET = (\{[^;]*\});/)[1]);
-  assert.deepEqual(preset,{gases:{},paper2gas:{},detectors:[],paperCatalog:[],detectorImages:{}});
+  const start=html.indexOf('const PRESET = ')+'const PRESET = '.length;
+  const end=html.indexOf('\n};',start)+2;
+  const raw=html.slice(start,end),preset=JSON.parse(raw);
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0');
+  assert.equal(Object.keys(preset.gases).length,35);
+  assert.equal(Object.keys(preset.paper2gas).length,9);
+  assert.equal(preset.detectors.length,6);
+  assert.equal(Object.values(preset.gases).filter(r=>r.note).length,26);
+  const images=Object.values(preset.detectorImages).flat();
+  assert.equal(images.length,6);
   assert.doesNotMatch(html,/getRegistrations\(|\.unregister\(|caches\.delete\(/);
-  assert.match(html,/id="btnPreset" disabled/);
-  assert.doesNotMatch(html,/getElementById\('btnPreset'\)\.addEventListener/);
-  for(const key of ['gas_lookup_db_portable_v1','gas_lookup_storage_v1','full_db'])assert.ok(html.includes(key));
+  assert.doesNotMatch(html,/id="btnPreset" disabled/);
+  assert.match(html,/getElementById\('btnPreset'\)\.addEventListener/);
+  assert.match(html,/if\(!confirm\('還原內建預設/);
+  assert.ok(html.includes('不會在開啟時自動覆蓋'));
  }
 });
+test('root local redirect keeps a single full catalogue artifact',()=>{assert.match(read('index.html'),/url=\.\/index\.single\.html/);assert.doesNotMatch(read('index.html'),/const PRESET/);});
 test('actual startup code: blank default never persists; original legacy read and hydration retained', async()=>{
- const html=sources[1];
+ const html=sources[0];
  const take=(name,end)=>html.slice(html.indexOf(name),html.indexOf(end,html.indexOf(name)));
  const load=take('function loadDB(){','function loadImageElementFromFile(');
  const boot=take('async function bootstrapPersistentStorage(){','function unwrapStoredDB(');
@@ -33,13 +42,13 @@ test('actual startup code: blank default never persists; original legacy read an
  const exactBoot=boot.slice(0,boot.indexOf('\n}')+2);
  const legacy={gases:{DEMO:{detectors:['D-TEST'],papers:['T-TEST'],note:'synthetic'}}};
  let stored={},writes=0,hydrated=null,redraw=0;
- const ctx={LS_KEY:'gas_lookup_db_portable_v1',LEGACY_LS_KEYS:['old'],PRESET:{gases:{}},
+ const ctx={LS_KEY:'gas_lookup_db_portable_v1',LEGACY_LS_KEYS:['old'],PRESET:{gases:{DEFAULT:{note:'synthetic'}}},
  localStorage:{getItem:k=>stored[k]?JSON.stringify(stored[k]):null},
  normalizeDB:v=>v,unwrapStoredDB:v=>v,console,JSON,DB:null,
  saveLiteSnapshotToLocalStorage:()=>writes++,saveDB:async()=>writes++,
  loadDBFromIndexedDB:async()=>hydrated,refreshDatalists:()=>redraw++,renderTable:()=>redraw++,runSearch:()=>redraw++};
  vm.createContext(ctx);vm.runInContext(load+'\n'+exactBoot,ctx);
- assert.equal(JSON.stringify(ctx.loadDB()),'{"gases":{}}');
+ assert.equal(JSON.stringify(ctx.loadDB()),'{"gases":{"DEFAULT":{"note":"synthetic"}}}');
  await ctx.bootstrapPersistentStorage();assert.equal(writes,0);
  stored.old=legacy;assert.equal(JSON.stringify(ctx.loadDB()),JSON.stringify(legacy));assert.equal(writes,0);
  hydrated=legacy;await ctx.bootstrapPersistentStorage();

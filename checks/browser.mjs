@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -19,6 +20,47 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 let browser;
 const egress=[];
+const source=readFileSync(resolve(site,'index.single.html'),'utf8');
+const presetStart=source.indexOf('const PRESET = ')+'const PRESET = '.length;
+const presetEnd=source.indexOf('\n};',presetStart)+2;
+const preset=JSON.parse(source.slice(presetStart,presetEnd));
+const normalized=v=>String(v??'').replace(/\s+/g,' ').trim();
+const imageHash=v=>createHash('sha256').update(v).digest('hex');
+const originalImages=Object.values(preset.detectorImages).flat();
+const requiredImageHashes=new Set(originalImages.map(imageHash));
+async function readDownload(download){const stream=await download.createReadStream();const chunks=[];for await(const chunk of stream)chunks.push(chunk);return Buffer.concat(chunks);}
+async function confirmCompletePreset(page){
+ const seenPhotos=new Set();let row=0,notes=0;
+ for(const [name,rec] of Object.entries(preset.gases)){
+  row++;
+  await page.locator('#q1').fill(name);
+  await page.locator('#btnSearch').click();
+  const result=page.locator('#resultGas');
+  const actual=normalized(await result.innerText());
+  assert.ok(actual.includes('氣體：'+normalized(name))&&!actual.includes('查無資料'),'original query row '+row);
+  if(rec.note){assert.ok(actual.includes(normalized(rec.note)),'original note row '+row);notes++;}
+  const images=await page.locator('#resultGas img[src^="data:image/"]').evaluateAll(items=>items.map(x=>x.getAttribute('src')));
+  for(const item of images)seenPhotos.add(imageHash(item));
+  if(images.length)await page.waitForFunction(()=>[...document.querySelectorAll('#resultGas img[src^="data:image/"]')].every(x=>x.complete&&x.naturalWidth>0));
+ }
+ assert.equal(row,35);assert.equal(notes,26);
+ assert.equal(requiredImageHashes.size,6);
+ assert.equal([...requiredImageHashes].filter(h=>seenPhotos.has(h)).length,6,'all six approved photos actually displayed');
+ for(const [paper,gases] of Object.entries(preset.paper2gas)){
+  await page.locator('#revPaper').fill(paper);await page.locator('#btnReverse').click();
+  const out=normalized(await page.locator('#resultPaper').innerText());
+  assert.ok(out.includes(normalized(paper)),'original reverse key');
+  for(const gas of gases)assert.ok(out.includes(normalized(gas)),'original reverse mapped gas');
+ }
+ const pending=page.waitForEvent('download');await page.locator('#btnExportFull').click();
+ const data=JSON.parse((await readDownload(await pending)).toString('utf8'));const db=data.db||data;
+ assert.deepEqual(Object.keys(db.gases).sort(),Object.keys(preset.gases).sort());
+ assert.equal(Object.keys(db.paper2gas).length,9,'all reverse lookup entries in export');
+ for(const name of Object.keys(preset.gases)){
+  assert.equal(normalized(db.gases[name].note),normalized(preset.gases[name].note),'export retains each approved note');
+ }
+}
+
 const capture=process.env.SOP_CAPTURE_DIR;
 async function image(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,name)});}}
 try{
@@ -41,7 +83,7 @@ try{
  });
  await page.goto(base+'/app/');
  await page.locator('#btnSearch').waitFor();
- assert.equal(await page.evaluate(()=>localStorage.getItem('gas_lookup_db_portable_v1')),null,'fresh blank route must not persist a database');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('gas_lookup_db_portable_v1')),null,'fresh in-memory preset must not overwrite persistent data');
  assert.equal(await page.evaluate(()=>localStorage.getItem('gas_lookup_page_zoom')),'115');
  const other=await page.evaluate(async()=>({
   marker:localStorage.getItem('foreign-app-marker'),
@@ -49,8 +91,10 @@ try{
   cache:(await caches.keys()).includes('gas-leak-response-offline-v1')
  }));
  assert.deepEqual(other,{marker:'untouched',registration:true,cache:true});
- assert.equal(await page.locator('#btnPreset').isDisabled(),true);
+ assert.equal(await page.locator('#btnPreset').isEnabled(),true);
  await image(page,'01-source-empty.png');
+ await confirmCompletePreset(page);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('gas_lookup_db_portable_v1')),null,'fresh query/export must not persist preset');
  const fixture={gases:{'TEST-GAS':{detectors:['TEST-DETECTOR'],papers:['TEST-PAPER'],note:'合成測試資料'}},paper2gas:{'TEST-PAPER':['TEST-GAS']},detectors:['TEST-DETECTOR'],paperCatalog:['TEST-PAPER'],detectorImages:{}};
  await page.goto(base+'/LYWU/gas-detector-app/');
  await page.evaluate(v=>localStorage.setItem('gas_lookup_db_portable_v1',JSON.stringify(v)),fixture);
@@ -76,6 +120,13 @@ try{
  assert.ok((await page.locator('#resultGas').innerText()).includes('TEST-DETECTOR'));
  const downloaded=page.waitForEvent('download');await page.locator('#btnExportFull').click();const d=await downloaded;
  assert.match(d.suggestedFilename(),/\.json$/);
+ // An explicit confirmed restore is the only default-preset write path.
+ const restored=page.waitForEvent('dialog',d=>d.type()==='alert');
+ await page.locator('#btnPreset').click();assert.match((await restored).message(),/^已還原預設$/);
+ await page.reload();
+ const first=Object.keys(preset.gases)[0];await page.locator('#q1').fill(first);await page.locator('#btnSearch').click();
+ assert.ok(normalized(await page.locator('#resultGas').innerText()).includes('氣體：'+normalized(first)));
+
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
  await context.close();
@@ -83,6 +134,10 @@ try{
  const offlinePage=await offline.newPage();
  await offlinePage.goto(pathToFileURL(resolve(site,'index.single.html')).href);
  await offlinePage.locator('#btnSearch').waitFor({state:'visible'});
+ const offlineName=Object.keys(preset.gases)[0];
+ await offlinePage.locator('#q1').fill(offlineName);await offlinePage.locator('#btnSearch').click();
+ assert.ok(normalized(await offlinePage.locator('#resultGas').innerText()).includes('氣體：'+normalized(offlineName)),'single file retains preset offline');
+
  await offline.close();
- console.log('Actual isolated browser hosted and single-file synthetic regression PASS');
+ console.log('Actual 35 public query rows / 26 notes / 6 displayed photos / 9 export mappings, retained storage, explicit restore, synthetic import and offline browser PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

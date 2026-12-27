@@ -1,5 +1,5 @@
-# 氣體偵測器查詢（獨立單檔工具）
+# 氣體偵測器查詢（獨立單檔網頁）
 
-來源：原 LYWU 入口主線 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的 gas-detector-app，保留可下載單一 HTML、既有同來源 LocalStorage／IndexedDB 和匯入匯出。獨立 Pages 包只部署 site/。資料表來源未核對，不把舊預設、實際備份或內嵌照片複製進新公開 Repo；新安裝從空白資料表開始，不自動寫入空白，也不清理其他工具的快取或 service worker。舊入口保留，尚不能聲稱新裝置取得完整舊預設。若需要舊資料，先由原入口自行匯出再匯入；同來源現有儲存不需搬移。此工具是資料查詢介面，非安全核准或現場操作依據。
+來源：原 LYWU 入口主線 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的 gas-detector-app/index.single.html。保留原自含 HTML、同網站來源 LocalStorage/IndexedDB、資料查詢、欄位、照片、匯入/匯出與手動確認後還原預設。原先已公開且經使用者確認可公開的完整預設資料原樣移植：35 筆、9 紙帶對照、6 偵測器、26 非空備註及6原圖；PRESET exact SHA256 e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0。無額外資料來源，沒有新增實際個人或公司作業紀錄。新裝置可直接使用內嵌預設；優先讀取既有同源儲存，不會在開啟時自動覆寫或清空。本工具內容是查詢資料介面，不提供安全核准或事故處置作業指引。
 
-預定部署：GitHub Pages，需同版 CI 綠燈及 Pages 實際驗收；舊入口不改動。SOP 位於 site/sop/，圖示為實際合成介面測試之三張截圖，來源：GitHub Actions run 52090537173、head 0f34395f27013092cab690e164c755d5a0fd3f47、artifact 17968820982（ZIP SHA256 9a6453e42a8404c04218c7762e82a937c7d67a6b901dd838752bd2a80b731ae5）。不表示未核對舊預設資料表已遷移。
+獨立單檔為 site/index.single.html，無需另行模型或遠端資料下載。部署目標 GitHub Pages，最新 PR 全部必要 CI 和實際發布驗收後啟用；原入口目前保留。網頁操作圖文 SOP 位於 site/sop/，圖示只使用合成資料。
