@@ -3,7 +3,388 @@
   "appHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
   "records": [
     {
-      "filename": "context-mobile-query-actions-01.png",
+      "filename": "context-mobile-main-start-01.png",
+      "state": "main-start",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "輸入 1",
+          "rect": [
+            20,
+            110,
+            350,
+            52
+          ],
+          "sourceRect": [
+            23,
+            113,
+            344,
+            46
+          ]
+        },
+        {
+          "control": "查詢",
+          "rect": [
+            20,
+            390,
+            286,
+            50
+          ],
+          "sourceRect": [
+            23,
+            393,
+            280,
+            44
+          ]
+        }
+      ],
+      "sha256": "5afaa09708ed3b66ba22ac7ea8b5012e83088a88efaa1fcb873200324f8aa4cc"
+    },
+    {
+      "filename": "context-mobile-main-result-01.png",
+      "state": "main-result",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "氣體結果",
+          "rect": [
+            31,
+            225,
+            162,
+            44
+          ],
+          "sourceRect": [
+            34,
+            228,
+            155.578125,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "偵測器結果",
+          "rect": [
+            31,
+            267,
+            233,
+            44
+          ],
+          "sourceRect": [
+            34,
+            270,
+            226.796875,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "CLPX紙帶結果",
+          "rect": [
+            31,
+            309,
+            224,
+            44
+          ],
+          "sourceRect": [
+            34,
+            312,
+            217.359375,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "備註",
+          "rect": [
+            31,
+            351,
+            180,
+            44
+          ],
+          "sourceRect": [
+            34,
+            354,
+            173.28125,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "可量測其他氣體",
+          "rect": [
+            31,
+            399,
+            150,
+            44
+          ],
+          "sourceRect": [
+            34,
+            402,
+            143.65625,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        }
+      ],
+      "sha256": "51e6c7261714fc25a21da285d3eeea5df3f6057499eecfbcff2f85b050547905"
+    },
+    {
+      "filename": "context-mobile-main-reverse-05.png",
+      "state": "main-reverse",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "紙帶編號",
+          "rect": [
+            20,
+            482,
+            350,
+            52
+          ],
+          "sourceRect": [
+            23,
+            485,
+            344,
+            46
+          ]
+        },
+        {
+          "control": "反查",
+          "rect": [
+            20,
+            538,
+            63,
+            50
+          ],
+          "sourceRect": [
+            23,
+            541,
+            56.6875,
+            44
+          ]
+        },
+        {
+          "control": "反查紙帶",
+          "rect": [
+            31,
+            607,
+            106,
+            38
+          ],
+          "sourceRect": [
+            34,
+            610,
+            99.875,
+            32
+          ]
+        },
+        {
+          "control": "反查氣體",
+          "rect": [
+            140,
+            607,
+            142,
+            38
+          ],
+          "sourceRect": [
+            143.453125,
+            610,
+            135.5,
+            32
+          ]
+        }
+      ],
+      "sha256": "1ea953ecfa23202924663e6bcafd06b670893986abf8d2e0fd781c8d1f941e10"
+    },
+    {
+      "filename": "context-mobile-main-overview-06.png",
+      "state": "main-overview",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "展開資料總覽",
+          "rect": [
+            20,
+            307,
+            125,
+            50
+          ],
+          "sourceRect": [
+            23,
+            310,
+            118.03125,
+            44
+          ]
+        }
+      ],
+      "sha256": "4df5f16089005a1b47ff5e5ff9d73700b0e02bdddbaf31dcac27bd7599576b4f"
+    },
+    {
+      "filename": "context-mobile-main-management-02.png",
+      "state": "main-management",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "編輯資料總覽",
+          "rect": [
+            20,
+            177,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            180,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "欄位管理",
+          "rect": [
+            20,
+            229,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            232,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "照片管理",
+          "rect": [
+            20,
+            281,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            284,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "匯出完整設定(JSON)",
+          "rect": [
+            20,
+            333,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            336,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "匯入並覆蓋",
+          "rect": [
+            20,
+            385,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            388,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "還原預設",
+          "rect": [
+            20,
+            437,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            440,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        }
+      ],
+      "sha256": "0138772963eda41c61c4ac6d3cc09dab0c5acea1bf10a392e7f0ea31fa8b0f12"
+    },
+    {
+      "filename": "context-mobile-query-actions-09.png",
       "state": "query-actions",
       "width": 390,
       "height": 664,
@@ -12,25 +393,37 @@
           "control": "清空查詢 ↻",
           "rect": [
             308,
-            390,
+            307,
             62,
             50
+          ],
+          "sourceRect": [
+            311,
+            310,
+            56,
+            44
           ]
         },
         {
           "control": "查詢管理",
           "rect": [
             20,
-            442,
+            359,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            362,
+            344,
+            44
           ]
         }
       ],
-      "sha256": "0f1174814db79677e4cebe9a83c8f5312d08c56d10907652caacea42ac77265b"
+      "sha256": "7920db57d700303a135cb685edf7bfeabedd9abf78d4480403ea67ca3892170b"
     },
     {
-      "filename": "context-mobile-query-display-02.png",
+      "filename": "context-mobile-query-display-10.png",
       "state": "query-display",
       "width": 390,
       "height": 664,
@@ -38,10 +431,16 @@
         {
           "control": "查詢顯示欄位",
           "rect": [
-            33,
-            214,
-            324,
-            23
+            22,
+            205,
+            346,
+            67
+          ],
+          "sourceRect": [
+            25,
+            208,
+            340,
+            61
           ]
         },
         {
@@ -51,6 +450,12 @@
             496,
             346,
             23
+          ],
+          "sourceRect": [
+            25,
+            499,
+            340,
+            17
           ]
         },
         {
@@ -60,6 +465,12 @@
             525,
             63,
             50
+          ],
+          "sourceRect": [
+            89,
+            528,
+            56.6875,
+            44
           ]
         },
         {
@@ -69,13 +480,19 @@
             9,
             63,
             50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
           ]
         }
       ],
       "sha256": "e83190ccdc35ca161d37c4ce401064512e6290c659cd2cf796019d1d08db2c31"
     },
     {
-      "filename": "context-mobile-overview-actions-03.png",
+      "filename": "context-mobile-overview-actions-11.png",
       "state": "overview-actions",
       "width": 390,
       "height": 664,
@@ -87,13 +504,19 @@
             566,
             109,
             51
+          ],
+          "sourceRect": [
+            32,
+            569.109375,
+            102.703125,
+            44
           ]
         }
       ],
       "sha256": "c140b3240d577d2820dee7f6c77fe36b14cb01875574d86beea9f1d80bfcfe6e"
     },
     {
-      "filename": "context-mobile-overview-actions-04.png",
+      "filename": "context-mobile-overview-actions-12.png",
       "state": "overview-actions",
       "width": 390,
       "height": 664,
@@ -105,6 +528,12 @@
             307,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            310,
+            344,
+            44
           ]
         },
         {
@@ -114,13 +543,19 @@
             255,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            258,
+            344,
+            44
           ]
         }
       ],
-      "sha256": "7d35ad7cc5dacde3c1209bc0d4b60a154381d2730751793b3e984b2b6960bd6d"
+      "sha256": "a595564616f90e2d5d81d58ec74c614fd7bb5459ba04291679719fcbba72b12f"
     },
     {
-      "filename": "context-mobile-overview-row-05.png",
+      "filename": "context-mobile-overview-row-13.png",
       "state": "overview-row",
       "width": 390,
       "height": 664,
@@ -132,13 +567,19 @@
             268,
             50,
             34
+          ],
+          "sourceRect": [
+            269.75,
+            271.3125,
+            43.140625,
+            27
           ]
         }
       ],
       "sha256": "f2a4ae955a49f644e1206279adf745facaf15dcf7b5ba00b5d072e82672ecaee"
     },
     {
-      "filename": "context-mobile-field-create-06.png",
+      "filename": "context-mobile-field-create-14.png",
       "state": "field-create",
       "width": 390,
       "height": 664,
@@ -150,6 +591,12 @@
             306,
             350,
             52
+          ],
+          "sourceRect": [
+            23,
+            309,
+            344,
+            46
           ]
         },
         {
@@ -159,6 +606,12 @@
             362,
             94,
             50
+          ],
+          "sourceRect": [
+            23,
+            365,
+            87.359375,
+            44
           ]
         },
         {
@@ -168,13 +621,19 @@
             362,
             123,
             50
+          ],
+          "sourceRect": [
+            120.359375,
+            365,
+            116.03125,
+            44
           ]
         }
       ],
       "sha256": "6de819ba8c41520df2055c0ebede175b43c7afa0f9579e1d7e0dd9232e8dfaff"
     },
     {
-      "filename": "context-mobile-field-order-07.png",
+      "filename": "context-mobile-field-order-15.png",
       "state": "field-order",
       "width": 390,
       "height": 664,
@@ -186,6 +645,12 @@
             352,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            355,
+            344,
+            44
           ]
         },
         {
@@ -195,6 +660,12 @@
             404,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            407,
+            344,
+            44
           ]
         },
         {
@@ -204,13 +675,19 @@
             456,
             350,
             50
+          ],
+          "sourceRect": [
+            23,
+            459,
+            344,
+            44
           ]
         }
       ],
       "sha256": "017997b8a89a767c9b29210b7cdf09aea28b40ff92d93e13364129d496c01324"
     },
     {
-      "filename": "context-mobile-field-values-08.png",
+      "filename": "context-mobile-field-values-16.png",
       "state": "field-values",
       "width": 390,
       "height": 664,
@@ -222,6 +699,12 @@
             316,
             372,
             31
+          ],
+          "sourceRect": [
+            12,
+            319,
+            366,
+            25
           ]
         },
         {
@@ -231,6 +714,12 @@
             349,
             372,
             50
+          ],
+          "sourceRect": [
+            12,
+            352,
+            366,
+            44
           ]
         },
         {
@@ -240,13 +729,19 @@
             9,
             63,
             50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
           ]
         }
       ],
-      "sha256": "f7ff3264a20a10c99a4f04afda1df29b579600a91a4e6372ce49c2c39404bcad"
+      "sha256": "63347942609b714cf0f45d7710b02667709d3dc35a05a94f57befebc950f9047"
     },
     {
-      "filename": "context-mobile-photo-selection-09.png",
+      "filename": "context-mobile-photo-selection-17.png",
       "state": "photo-selection",
       "width": 390,
       "height": 664,
@@ -258,6 +753,12 @@
             100,
             372,
             31
+          ],
+          "sourceRect": [
+            12,
+            103,
+            366,
+            25
           ]
         },
         {
@@ -267,6 +768,12 @@
             170,
             372,
             31
+          ],
+          "sourceRect": [
+            12,
+            173,
+            366,
+            25
           ]
         },
         {
@@ -276,6 +783,12 @@
             481,
             350,
             31
+          ],
+          "sourceRect": [
+            23,
+            484,
+            344,
+            25
           ]
         },
         {
@@ -285,6 +798,12 @@
             242,
             244,
             24
+          ],
+          "sourceRect": [
+            12,
+            245,
+            238,
+            18
           ]
         },
         {
@@ -294,13 +813,19 @@
             9,
             63,
             50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
           ]
         }
       ],
       "sha256": "d8ec65a0bdf3698df7328d06350a5b160db63462c29761d023330dc470f002c5"
     },
     {
-      "filename": "context-mobile-photo-actions-10.png",
+      "filename": "context-mobile-photo-actions-18.png",
       "state": "photo-actions",
       "width": 390,
       "height": 664,
@@ -312,6 +837,12 @@
             540,
             332,
             33
+          ],
+          "sourceRect": [
+            32,
+            543,
+            326,
+            27
           ]
         },
         {
@@ -321,13 +852,19 @@
             268,
             186,
             50
+          ],
+          "sourceRect": [
+            12,
+            271,
+            179.390625,
+            44
           ]
         }
       ],
-      "sha256": "7d5e1fb8b6c125da9c163045361427795d486022c4101f5e0f73e02db2cadaf7"
+      "sha256": "50ff90ddf48dbfba074c0c5e399ecd5eb76ece2450ebef4b680a8ddf1ec63a4c"
     },
     {
-      "filename": "context-mobile-image-viewer-11.png",
+      "filename": "context-mobile-image-viewer-19.png",
       "state": "image-viewer",
       "width": 390,
       "height": 664,
@@ -339,6 +876,12 @@
             564,
             43,
             33
+          ],
+          "sourceRect": [
+            30.3125,
+            567,
+            36.578125,
+            27
           ]
         },
         {
@@ -348,6 +891,12 @@
             599,
             43,
             33
+          ],
+          "sourceRect": [
+            117.140625,
+            602,
+            36.578125,
+            27
           ]
         },
         {
@@ -357,6 +906,12 @@
             569,
             288,
             23
+          ],
+          "sourceRect": [
+            76.890625,
+            572,
+            280.796875,
+            17
           ]
         },
         {
@@ -366,6 +921,12 @@
             599,
             54,
             33
+          ],
+          "sourceRect": [
+            225.71875,
+            602,
+            47.140625,
+            27
           ]
         },
         {
@@ -375,10 +936,33 @@
             7,
             43,
             38
+          ],
+          "sourceRect": [
+            343.375,
+            10,
+            36.625,
+            32
           ]
         }
       ],
-      "sha256": "fdbb27e35159de1b3e77984d600e83ad4e4851b7ad17e58d17bb2ca87417fe07"
+      "sha256": "8a3715a9784e85cb43997e908838a805495f5a8c888cd1ba916c890daf6b3e7a"
+    }
+  ],
+  "captureArtifacts": [
+    {
+      "run": 52123966705,
+      "artifact": 17982650672,
+      "sha256": "d00b8498a45da85b7cb82151342d4adc74de7c26f99c7cf2ca312f3223209cf9",
+      "states": "all except main-result and main-management"
+    },
+    {
+      "run": 52126209235,
+      "artifact": 17982777973,
+      "sha256": "8904a0229a64fd14a60eb7128ca039e491b8c4cb6f05624c0f3adeaecfb20dcb",
+      "states": [
+        "main-result",
+        "main-management"
+      ]
     }
   ]
 }
