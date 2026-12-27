@@ -5,3 +5,5 @@
 獨立單檔為 site/index.single.html，無需另行模型或遠端資料下載。部署目標 GitHub Pages，最新 PR 全部必要 CI 和實際發布驗收後啟用；原入口目前保留。網頁操作圖文 SOP 位於 site/sop/，圖示只使用合成資料。
 
 完整預設移植後桌面實際合成圖來源：GitHub Actions 52093453188（原資料完整查詢通過）。
+
+手機實測：GitHub Actions run 52096273800、head 3deacc313f58147f1943df94c5431fad72802e8b、macOS Intel / iPhone 13 WebKit、artifact 17970724447（ZIP SHA256 97cd499469f415b499b118dd786a67b8bea5595286eeba90dc62056a8fc3d0bb），五張實際合成截圖；既有三張桌面實測原圖保留，每步以紅框標註。

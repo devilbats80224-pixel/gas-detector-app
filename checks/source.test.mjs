@@ -79,3 +79,22 @@ test('original reverse index follows exact current source owners, not one stale 
  assert.equal(stale.length,1);assert.equal(Object.hasOwn(original.gases,stale[0]),false);
  assert.ok(Object.values(db.paper2gas).flat().every(name=>Object.hasOwn(original.gases,name)));
 });
+
+test('paired illustrated SOP has exact actual mobile and desktop figures with red boxes for every step',()=>{
+ const sop=read('sop/index.html');
+ const names={"mobile-01-source-empty.png": "951a890db83fd3218fb4043f2f064f1cdd44f6367d5c26c2186c161c951570cd", "mobile-02-synthetic-query.png": "a5f8a74c7bf2322bf0d61a2c0a6006d5dfb1c6c1f552b21723050d06f5d7db92", "mobile-02a-query-result.png": "c0e2a91347ad2cfd13936643c8ef80b3d57699673f627aa1e90caae016885c25", "mobile-03-synthetic-overview.png": "a349de5d8fbf97231b0bb0651fd58215c91f95b84577047677802d4e0a5f0125", "mobile-03a-management-actions.png": "db2c5abf7676f3154b3bf4ce1de816765edca5192ff4560deac2141406a69083"};
+ const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
+ assert.equal(steps.length,3);
+ for(const [,step] of steps){
+  assert.match(step,/桌面版 · Chromium/);assert.match(step,/手機版 · iPhone 13 \/ WebKit/);
+  for(const [,figure] of step.matchAll(/<figure class="shot-panel">([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
+ }
+ for(const [name,sha] of Object.entries(names)){
+  const bytes=readFileSync(new URL('sop/assets/'+name,root));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.equal(sop.split('src="assets/'+name+'"').length,2);
+ }
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,8);
+});
