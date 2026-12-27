@@ -46,12 +46,20 @@ async function confirmCompletePreset(page){
  assert.equal(row,35);assert.equal(notes,26);
  assert.equal(requiredImageHashes.size,6);
  assert.equal([...requiredImageHashes].filter(h=>seenPhotos.has(h)).length,6,'all six approved photos actually displayed');
- for(const [paper,gases] of Object.entries(preset.paper2gas)){
+ // Original normalizeDB derives reverse links from the current forward records, not stale serialized aliases.
+ let stale=0;
+ for(const [paper,serialized] of Object.entries(preset.paper2gas)){
+  const gases=Object.entries(preset.gases).filter(([,rec])=>(rec.papers||[]).includes(paper)).map(([name])=>name);
   await page.locator('#revPaper').fill(paper);await page.locator('#btnReverse').click();
   const out=normalized(await page.locator('#resultPaper').innerText());
   assert.ok(out.includes(normalized(paper)),'original reverse key');
-  for(const gas of gases)assert.ok(out.includes(normalized(gas)),'original reverse mapped gas');
+  for(const gas of gases)assert.ok(out.includes(normalized(gas)),'current original forward-derived reverse gas');
+  for(const oldName of serialized.filter(name=>!gases.includes(name))){
+   assert.ok(!Object.hasOwn(preset.gases,oldName),'stale serialized alias has no current owner');
+   assert.ok(!out.includes(normalized(oldName)),'stale alias must not be represented as a current mapping');stale++;
+  }
  }
+ assert.equal(stale,1,'exact original serialized reverse drift remains non-authoritative');
  const pending=page.waitForEvent('download');await page.locator('#btnExportFull').click();
  const data=JSON.parse((await readDownload(await pending)).toString('utf8'));const db=data.db||data;
  assert.deepEqual(Object.keys(db.gases).sort(),Object.keys(preset.gases).sort());

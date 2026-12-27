@@ -66,3 +66,16 @@ test('illustrated SOP holds three exact actual synthetic browser figures',()=>{
   assert.ok(read('sop/index.html').includes('src="assets/'+name+'"'));
  }
 });
+
+test('original reverse index follows exact current source owners, not one stale serialized alias',()=>{
+ const html=sources[0],a=html.indexOf('const PRESET = ')+'const PRESET = '.length,z=html.indexOf('\n};',a)+2;
+ const original=JSON.parse(html.slice(a,z)),db=structuredClone(original);
+ const start=html.indexOf('function rebuildDerivedFromGasesRaw(db){'),end=html.indexOf('function normalizeDB(db){',start);
+ assert.ok(start>=0&&end>start);
+ const ctx=vm.createContext({normalizeGasRecord:r=>r,sortZh:values=>values.sort(),db});
+ vm.runInContext(html.slice(start,end)+'\nrebuildDerivedFromGasesRaw(db)',ctx);
+ assert.equal(Object.keys(db.paper2gas).length,9);
+ const stale=Object.entries(original.paper2gas).flatMap(([paper,names])=>names.filter(name=>!(db.paper2gas[paper]||[]).includes(name)));
+ assert.equal(stale.length,1);assert.equal(Object.hasOwn(original.gases,stale[0]),false);
+ assert.ok(Object.values(db.paper2gas).flat().every(name=>Object.hasOwn(original.gases,name)));
+});
