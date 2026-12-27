@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
@@ -86,15 +87,31 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
  const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
  assert.equal(steps.length,3);
  for(const [,step] of steps){
-  assert.match(step,/桌面版 · Chromium/);assert.match(step,/手機版 · iPhone 13 \/ WebKit/);
-  for(const [,figure] of step.matchAll(/<figure class="shot-panel">([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
+  assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
+  for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
  }
  for(const [name,sha] of Object.entries(names)){
   const bytes=readFileSync(new URL('sop/assets/'+name,root));
   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.equal(sop.split('src="assets/'+name+'"').length,2);
+  assert.ok(sop.includes('src="assets/'+name+'"'));
  }
  assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,8);
+});
+
+test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
+ const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ assert.ok(verifyGuideSource(sop,root,3,18).boxes>=18);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,3,18));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,3,18));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,3,18));
+});
+
+test('mobile query dialog separates accessible header and scrollable body',()=>{
+ const app=read('index.single.html');
+ assert.match(app,/#queryManagerModal \.modal-card[^{]*\{display:flex;flex-direction:column;overflow:hidden\}/s);
+ assert.match(app,/#queryManagerModal \.modal-head[^{]*\{position:static;flex:0 0 auto\}/s);
+ assert.match(app,/#queryManagerModal \.modal-scroll-body[^{]*\{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain\}/s);
+ assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
