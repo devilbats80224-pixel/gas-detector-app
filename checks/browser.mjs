@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, webkit, devices } from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;
@@ -70,10 +70,13 @@ async function confirmCompletePreset(page){
 }
 
 const capture=process.env.SOP_CAPTURE_DIR;
-async function image(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,name)});}}
+const mobile=process.env.SOP_MOBILE==='1';
+const mobileOpts=mobile?{...devices['iPhone 13']}:{ };
+async function image(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 try{
- browser=await chromium.launch({headless:true});
- const context=await browser.newContext({viewport:{width:1100,height:900},acceptDownloads:true});
+ browser=await (mobile?webkit:chromium).launch({headless:true});
+ console.log('Browser device',mobile?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
+ const context=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:1100,height:900}}),acceptDownloads:true});
  await context.route('**/*',async route=>{
  const url=route.request().url();
  if(!url.startsWith(base+'/')&&!url.startsWith('file:')&&!url.startsWith('data:')&&!url.startsWith('blob:')){egress.push('blocked');await route.abort();return;}
@@ -111,9 +114,11 @@ try{
  await page.locator('#btnSearch').click();
  await page.locator('#resultGas').getByText('TEST-GAS',{exact:false}).first().waitFor();
  assert.ok((await page.locator('#resultGas').innerText()).includes('TEST-DETECTOR'));
+ if(mobile){await page.locator('#resultGas').scrollIntoViewIfNeeded();await image(page,'02a-query-result.png');}
  await page.locator('#revPaper').fill('TEST-PAPER');
  await page.locator('#btnReverse').click();
  assert.ok((await page.locator('#resultPaper').innerText()).includes('TEST-GAS'));
+ if(mobile)await page.locator('#resultPaper').scrollIntoViewIfNeeded();
  await image(page,'02-synthetic-query.png');
  // Actual JSON import, indexed storage and reload. Same synthetic record only.
  const imported=page.waitForEvent('dialog');
@@ -123,6 +128,7 @@ try{
  await page.locator('#btnSearch').click();
  await page.locator('#btnToggleOverview').click();
  await page.locator('#tableWrap').getByText('TEST-GAS',{exact:false}).first().waitFor();
+ if(mobile){await page.locator('#btnExportFull').scrollIntoViewIfNeeded();await image(page,'03a-management-actions.png');await page.locator('#tableWrap').scrollIntoViewIfNeeded();}
  await image(page,'03-synthetic-overview.png');
  await page.reload();await page.locator('#q1').fill('TEST-GAS');await page.locator('#btnSearch').click();
  assert.ok((await page.locator('#resultGas').innerText()).includes('TEST-DETECTOR'));
@@ -138,7 +144,7 @@ try{
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
  await context.close();
- const offline=await browser.newContext({offline:true,viewport:{width:900,height:780}});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:true});
  const offlinePage=await offline.newPage();
  await offlinePage.goto(pathToFileURL(resolve(site,'index.single.html')).href);
  await offlinePage.locator('#btnSearch').waitFor({state:'visible'});
