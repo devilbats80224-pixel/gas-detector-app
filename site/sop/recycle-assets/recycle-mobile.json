@@ -1,0 +1,24 @@
+{
+  "filename": "recycle-mobile.png",
+  "device": "mobile",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "rects": {
+    "restore": {
+      "x": 23,
+      "y": 620,
+      "width": 56.6875,
+      "height": 44
+    },
+    "purge": {
+      "x": 89.6875,
+      "y": 620,
+      "width": 87.359375,
+      "height": 44
+    }
+  },
+  "sha256": "196ce70f356ff5113d69c621b07804654583a17c35a7d42bbca6b797198907fe",
+  "appHash": "7eba8857659dd4805ec4804bd3aa59458a66b21e0da0db441930567d29b6e1a7"
+}

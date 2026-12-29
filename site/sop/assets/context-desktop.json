@@ -848,7 +848,7 @@
           ]
         }
       ],
-      "sha256": "691b4f7fd355941f32e5f1f026c27e66581ee65479052f2a50126ce3bfc1b0ab"
+      "sha256": "fdbd4342c3d9b228dc683ea0590881845d20c7cc288af119e8c0633e1d3d5090"
     },
     {
       "filename": "context-desktop-field-order-12.png",
@@ -941,7 +941,7 @@
           ]
         }
       ],
-      "sha256": "6dd8264ae6f208a1409719be02101188a5c175635d782bd3bd78a1722409c020"
+      "sha256": "2d8b0ac5e2d5018ced0299e9eaff989d2c7df9da8ab7b4bf4f1c2d96d517c782"
     },
     {
       "filename": "context-desktop-field-values-13.png",
@@ -953,13 +953,13 @@
           "control": "欄位內容下拉選擇",
           "rect": [
             104,
-            460,
+            425,
             802,
             49
           ],
           "sourceRect": [
             107,
-            463,
+            428,
             796,
             43
           ],
@@ -981,13 +981,13 @@
           "control": "刪除所選欄位內容",
           "rect": [
             908,
-            461,
+            426,
             88,
             48
           ],
           "sourceRect": [
             911,
-            464,
+            429,
             82,
             42
           ],
@@ -1006,7 +1006,7 @@
           ]
         }
       ],
-      "sha256": "2ed4419e4ab88fde346a842ccaa029d01f7b6109148e8ba28e27bfb9b450ce2e"
+      "sha256": "b460924bb38dd425d665990856661dffac8a48d584a0a0c93c648493ab22afdd"
     },
     {
       "filename": "context-desktop-field-values-14.png",
@@ -1043,7 +1043,7 @@
           ]
         }
       ],
-      "sha256": "6dd8264ae6f208a1409719be02101188a5c175635d782bd3bd78a1722409c020"
+      "sha256": "2d8b0ac5e2d5018ced0299e9eaff989d2c7df9da8ab7b4bf4f1c2d96d517c782"
     },
     {
       "filename": "context-desktop-photo-selection-15.png",
@@ -1192,7 +1192,7 @@
           ]
         }
       ],
-      "sha256": "d11b4c69f5466d943248441e84723d82ca09a0b091dc2f4d11b062eb929d770d"
+      "sha256": "2af60594b8e7fc04ad72b4fd901a754dbb23878e55ff99ac96b0aefd73d035fb"
     },
     {
       "filename": "context-desktop-photo-actions-16.png",
@@ -1257,7 +1257,7 @@
           ]
         }
       ],
-      "sha256": "d11b4c69f5466d943248441e84723d82ca09a0b091dc2f4d11b062eb929d770d"
+      "sha256": "2af60594b8e7fc04ad72b4fd901a754dbb23878e55ff99ac96b0aefd73d035fb"
     },
     {
       "filename": "context-desktop-image-viewer-17.png",

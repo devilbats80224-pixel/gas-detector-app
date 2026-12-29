@@ -59,7 +59,7 @@ test('actual startup code: blank default never persists; original legacy read an
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號輸入處","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'661e6e8637a735390f0539719e656e4860144c507e814e6e8af755bf55717223',mobile:'b78b8d06816556506fe0f1e7061fefb0cd1969078ffea8ffc64c3724a9cec569'};
+ const pins={desktop:'dacf6912999a4b125ac70535e9ac641624b6d93fc9d43ecd3ca64507a017caf3',mobile:'1077eb8ebe3b2e8749cef0520fb1043bd01e36917c0ed26070d972c841e5f190'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -120,4 +120,37 @@ test('the grouped management screenshot has an exact action and consequence walk
  assert.match(sop,/在步驟 3 管理區按「編輯資料總覽」/);
  assert.match(sop,/在步驟 3 管理區按「欄位管理」/);
  assert.match(sop,/在步驟 3 管理區按「照片管理」/);
+});
+
+test('user-created removals enter recoverable trash, preset and cache do not; no stale overwrite',()=>{
+ const html=sources[0], code=html.match(/\/\* RECYCLE_CORE_START \*\/([\s\S]*?)\/\* RECYCLE_CORE_END \*\//)?.[1];
+ assert.ok(code,'missing recycle mechanism');
+ const ctx=vm.createContext({JSON,Date,Math,Set});
+ vm.runInContext(code,ctx);
+ const sample={gases:{PRESET:{note:'built-in'},OWN:{note:'user note'},KEEP:{note:'keep'}},fieldImages:{photo:{OWN:['preset-photo','own-photo']}},fieldOrder:['gas','photo']};
+ const preset={gases:{PRESET:{note:'built-in'}},fieldImages:{photo:{OWN:['preset-photo']}},fieldOrder:['gas','photo']};
+ const after={gases:{KEEP:{note:'keep'}},fieldImages:{photo:{OWN:['preset-photo']}},fieldOrder:['gas','photo']};
+ const entry=ctx.collectRecycleEntry(sample,after,preset,'Test');
+ assert.equal(entry.patches.length,2);
+ assert.equal(JSON.stringify(entry).includes('built-in'),false);
+ const later=JSON.parse(JSON.stringify(after));later.gases.KEEP.note='edited later';
+ const restored=ctx.restoreRecycleEntry(later,entry);
+ assert.equal(restored.gases.OWN.note,'user note');
+ assert.equal(restored.gases.KEEP.note,'edited later');
+ assert.equal(JSON.stringify(restored.fieldImages.photo.OWN),'["preset-photo","own-photo"]');
+ assert.equal(restored.gases.PRESET,undefined);
+ later.gases.OWN={note:'different'};
+ assert.throws(()=>ctx.restoreRecycleEntry(later,entry),/衝突/);
+ assert.ok(html.includes('id="recycleList"'));
+});
+
+test('new recycle SOP screenshots are exact candidate captures with both named action bounds',()=>{
+ for(const d of ['desktop','mobile']){
+  const p=new URL('sop/recycle-assets/',root),m=JSON.parse(readFileSync(new URL('recycle-'+d+'.json',p))),b=readFileSync(new URL(m.filename,p));
+  assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256);
+  const candidate=readFileSync(new URL('index.single.html',root));assert.equal(createHash('sha256').update(candidate).digest('hex'),m.appHash);
+  assert.equal(b.readUInt32BE(16),m.viewport.width);assert.equal(b.readUInt32BE(20),m.viewport.height);
+  for(const k of ['restore','purge']){const r=m.rects[k];assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=m.viewport.width+1&&r.y+r.height<=m.viewport.height+1);}
+  assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
+ }
 });
