@@ -1500,6 +1500,182 @@
         }
       ],
       "sha256": "3b7bf077b7257ffb4057fc8cbdcffa57d4a84474ea9a4f12064a56495ad37988"
+    },
+    {
+      "filename": "context-mobile-field-color-selected-01.png",
+      "state": "field-color-selected",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "已選備註背景色",
+          "rect": [
+            290,
+            260,
+            40,
+            42
+          ],
+          "sourceRect": [
+            293,
+            263,
+            34,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            117,
+            360,
+            123,
+            50
+          ],
+          "sourceRect": [
+            120.359375,
+            363,
+            116.03125,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ecf8aa40e3c25090113fa6fcbeade9cd4b45a86adde359862705c3bad90df6a4"
+    },
+    {
+      "filename": "context-mobile-field-color-result-02.png",
+      "state": "field-color-result",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "有色備註查詢結果",
+          "rect": [
+            235,
+            533,
+            118,
+            44
+          ],
+          "sourceRect": [
+            238.28125,
+            536,
+            111.671875,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "80c3065a2e0f671b2ece00112cc3f9b7df4828272419db3071add5e782d8ab82"
+    },
+    {
+      "filename": "context-mobile-backup-ready-03.png",
+      "state": "backup-ready",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "匯出完成入口",
+          "rect": [
+            20,
+            500,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            503,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "2e02f7529738282837ce5ccdb4ecccb595b83b7a55347b74a1d0847e876c549d"
+    },
+    {
+      "filename": "context-mobile-backup-import-04.png",
+      "state": "backup-import",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "匯入備份入口",
+          "rect": [
+            20,
+            552,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            555,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "07f1e11405de2f5de4109e7412940949da77b528264aef8b5a2f7e193d06a774"
     }
   ]
 }
