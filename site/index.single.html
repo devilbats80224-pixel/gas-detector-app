@@ -1976,7 +1976,7 @@ function buildOverviewEditRow(gas,rawRec){
   const rec=normalizeGasRecord(rawRec);
   const cells=getFieldOrder().map(fieldId=>{
     if(fieldId==='gas'){
-      return `<td class="col-gas" data-field-id="gas"><input type="text" class="ov-gas" list="ovGasOptions" value="${escapeHtml(gas)}" placeholder="氣體"/></td>`;
+      return `<td class="col-gas" data-field-id="gas"><input type="text" class="ov-gas" required list="ovGasOptions" value="${escapeHtml(gas)}" placeholder="氣體"/></td>`;
     }
     const value=formatFieldValueForInput(fieldId,getFieldValue(rec,fieldId));
     const label=getFieldLabel(fieldId);
@@ -3577,6 +3577,8 @@ btnCancelOverview.addEventListener('click',()=>{
 btnSaveOverview.addEventListener('click',async ()=>{
   const recycleBefore=cloneForStorage(DB);
   const rows=[...document.querySelectorAll('#tableWrap tbody tr[data-edit-row]')];
+  const missing=rows.find(row=>!normGasKeep(row.querySelector('.ov-gas')?.value));
+  if(missing){missing.querySelector('.ov-gas')?.focus();alert('請填寫氣體名稱，或刪除不需要的空白列。');return;}
   const nextGases={};
 
   rows.forEach(row=>{

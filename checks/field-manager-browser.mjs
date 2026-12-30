@@ -45,6 +45,12 @@ let browser;try{
  assert.equal(await test1.locator('[data-field-id="ignition"] input').inputValue(),'否');
  await check(test1,'waterReactive').click();await check(test1,'waterReactive').click(); // explicitly no, not blank
  assert.equal(await check(test2,'waterReactive').evaluate(e=>e.indeterminate),true);
+ await page.locator('#btnAddOverviewRow').click();
+ const empty=page.locator('tr[data-original-gas=""]');
+ assert.equal(await empty.locator('.ov-gas').getAttribute('required'),'');
+ await page.locator('#btnSaveOverview').click();
+ assert.equal(await page.locator('#btnSaveOverview').isVisible(),true,'missing gas identity must block save, not silently discard the row');
+ await empty.locator('.row-del').click();
  await page.locator('#btnSaveOverview').click();
  await page.waitForFunction(async()=>unwrapStoredDB(await getDBFromIndexedDB())?.gases?.['TEST-01']?.fieldChecks?.waterReactive===false);
  await page.reload();await page.waitForFunction(()=>DB.gases?.['TEST-01']?.fieldChecks?.waterReactive===false);
@@ -52,6 +58,13 @@ let browser;try{
  assert.equal(stored.a.waterReactive,'原始條件文字');assert.equal(stored.a.ignition,'否');assert.deepEqual(stored.a.detectors,['DET-01']);
  assert.equal(stored.b.fieldChecks.waterReactive,undefined);assert.equal(stored.a.fieldChecks.waterReactive,false);assert.equal(stored.defs.ignition.inputType,'text');
  assert.deepEqual(stored.order,['gas','ignition','detectors','waterReactive','note']);
+ const downloadPromise=page.waitForEvent('download');await page.locator('#btnExportFull').click();
+ const download=await downloadPromise,backup=await download.path();assert.ok(backup);
+ const roundTrip=JSON.parse(readFileSync(backup,'utf8'));
+ assert.equal(roundTrip.db.gases['TEST-01'].fieldChecks.waterReactive,false);
+ assert.equal(roundTrip.db.gases['TEST-01'].waterReactive,'原始條件文字');
+ await page.locator('#fileIn').setInputFiles(backup);
+ await page.waitForFunction(()=>DB.gases['TEST-01'].fieldChecks.waterReactive===false);
  await page.locator('#btnFieldDelete').click();await row('waterReactive').locator('[data-role="input-type"]').selectOption('text');await page.locator('#btnSaveFieldLayout').click();
  await page.waitForFunction(()=>DB.fieldDefs.waterReactive.inputType==='text');
  assert.equal(await page.evaluate(()=>DB.gases['TEST-01'].waterReactive),'原始條件文字');
