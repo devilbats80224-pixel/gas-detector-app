@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 const root = new URL('../site/', import.meta.url);
 const read = name => readFileSync(new URL(name,root),'utf8');
+const bothGuides=()=>read('sop/index.html')+read('sop/mobile.html');
 const extract = text => [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
 const sources=['index.single.html'].map(read);
 for(const [i,html] of sources.entries()) test('self-contained script parses '+i,()=>{
@@ -98,7 +99,7 @@ test('original reverse index follows exact current source owners, not one stale 
 
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
- const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ const root=new URL('../site/',import.meta.url),sop=bothGuides();
  assert.ok(verifyGuideSource(sop,root,8,44).boxes>=80);
  assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,44));
  assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,44));
@@ -113,7 +114,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "背景色", "選擇顏色", "無色", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "已選備註背景色","套用欄位設定","有色備註查詢結果","匯出完成入口","匯入備份入口","匯入後有色備註"]),44);});
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(bothGuides(),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "背景色", "選擇顏色", "無色", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "已選備註背景色","套用欄位設定","有色備註查詢結果","匯出完成入口","匯入備份入口","匯入後有色備註"]),44);});
 
 test('the grouped management screenshot has an exact action and consequence walkthrough',()=>{
  const sop=read('sop/index.html');for(const label of ['匯出完整設定(JSON)','編輯資料總覽','欄位管理','照片管理','匯入並覆蓋','還原預設'])assert.ok(sop.includes('「'+label+'」'),label);
@@ -152,12 +153,12 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
   const candidate=readFileSync(new URL('index.single.html',root));assert.equal(createHash('sha256').update(candidate).digest('hex'),m.appHash);
   assert.equal(b.readUInt32BE(16),m.viewport.width);assert.equal(b.readUInt32BE(20),m.viewport.height);
   for(const k of ['restore','purge']){const r=m.rects[k];assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=m.viewport.width+1&&r.y+r.height<=m.viewport.height+1);}
-  assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
+  assert.match(read('sop/'+(m.filename.includes('mobile')?'mobile.html':'index.html')),new RegExp('recycle-assets/'+m.filename));
  }
 });
 
 test('each real screenshot has numbered controls, plain red Chinese callouts adjacent to each actual control and next step',()=>{
- const sop=read('sop/index.html');
+ const sop=bothGuides();
  const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
  assert.ok(figures.length===44);
  for(const [,figure] of figures){
@@ -201,7 +202,7 @@ test('genuine native backup picker popup and actual selected public backup are s
 });
 
 test('local red instructions preserve every original screenshot and exact disjoint source control',()=>{
- const sop=read('sop/index.html'),r=JSON.parse(read('sop/assets/adjacent-callout-receipt.json'));assert.equal(r.images.length,48);assert.equal(r.images.reduce((n,x)=>n+x.rows.length,0),114);assert.doesNotMatch(sop,/class="shot-instruction"/);
+ const sop=bothGuides(),r=JSON.parse(read('sop/assets/adjacent-callout-receipt.json'));assert.equal(r.images.length,48);assert.equal(r.images.reduce((n,x)=>n+x.rows.length,0),114);assert.doesNotMatch(sop,/class="shot-instruction"/);
  const overlap=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
  for(const image of r.images){const b=readFileSync(new URL('sop/'+image.file,root)),w=b.readUInt32BE(16),h=b.readUInt32BE(20),[l,t,rr,bb]=image.margin;
   for(const x of image.rows){assert.ok(x.label&&x.rect[0]>=-l&&x.rect[1]>=-t&&x.rect[0]+x.rect[2]<=w+rr&&x.rect[1]+x.rect[3]<=h+bb);for(const y of image.rows){assert.ok(!overlap(x.rect,y.sourceRect));if(x!==y)assert.ok(!overlap(x.rect,y.rect));}if(x.mode==='blank')assert.ok(x.rect[0]>=0&&x.rect[1]>=0&&x.rect[0]+x.rect[2]<=w&&x.rect[1]+x.rect[3]<=h);}
