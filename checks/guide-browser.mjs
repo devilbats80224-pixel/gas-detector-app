@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expectedFigures){
  const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':(/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/recycle-assets\/recycle-(desktop|mobile)\.png$/.test(path))?path.slice(1):null;
+  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':(/^\/sop\/native-picker-assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)||/^\/sop\/recycle-assets\/recycle-(desktop|mobile)\.png$/.test(path))?path.slice(1):null;
   if(!file){res.writeHead(404);res.end();return;}
   try{res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'");res.setHeader('content-type',file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,file)));}
   catch{res.writeHead(404);res.end();}
@@ -26,6 +26,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode()));});
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
+   assert.equal(await page.locator('.native-picker-shot').count(),2);
+   assert.equal(await page.locator('.native-picker-shot').evaluateAll(es=>es.every(e=>{const c=e.querySelector('.native-picker-capture'),i=c.querySelector('img'),r=c.getBoundingClientRect(),scale=r.width/i.naturalWidth;return i.naturalWidth===1440&&i.naturalHeight===1000&&e.querySelector('.shot-instruction').textContent.trim()&&e.querySelector('.shot-next').textContent.trim()&&[...c.querySelectorAll('.native-picker-box')].every(z=>{const [x,y,w,h]=z.dataset.nativeRect.split(',').map(Number),b=z.getBoundingClientRect(),s=getComputedStyle(z);return Math.abs(b.left-(r.left+x*scale))<1&&Math.abs(b.top-(r.top+y*scale))<1&&Math.abs(b.width-w*scale)<1&&Math.abs(b.height-h*scale)<1&&s.outlineColor==='rgb(240, 0, 32)'&&z.dataset.number})})),true,'actual native picker source readback and numbered boxes');
    assert.equal(await page.locator('.recycle-capture img').count(),2);
    assert.equal(await page.locator('.recycle-capture span[data-number]').count(),4);
    assert.equal(await page.locator('.recycle-visual .shot-instruction').count(),2);

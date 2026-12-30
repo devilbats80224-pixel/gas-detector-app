@@ -188,3 +188,14 @@ test('actual guide progression receipts retain same public source, real backup a
  }
  assert.match(read('sop/index.html'),/沒有製作假的選檔視窗/);
 });
+
+test('genuine native backup picker popup and actual selected public backup are shown with verified red action controls',()=>{
+ const dir=new URL('sop/native-picker-assets/',root),m=JSON.parse(readFileSync(new URL('receipt.json',dir)));
+ assert.equal(m.appSHA,createHash('sha256').update(readFileSync(new URL('index.single.html',root))).digest('hex'));
+ assert.equal(m.publicPresetOnly,true);assert.equal(m.isolatedHome,true);assert.equal(m.noPrivateFiles,true);
+ assert.equal(m.realNativeChooser,true);assert.equal(m.actualSelected,true);assert.equal(m.actualRestored,true);assert.equal(m.actualOriginalNote,true);
+ assert.equal(m.actualFilename,'gas_lookup_full_config.json');assert.equal(m.actualRestoredColor,'#f3dea0');assert.equal(m.captures.length,2);
+ const sop=read('sop/index.html');
+ for(const e of m.captures){const data=readFileSync(new URL(e.name,dir));assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[1440,1000]);assert.equal(e.windowTitle,'Open File');assert.ok(sop.includes('native-picker-assets/'+e.name));for(const [label,r] of e.marks){assert.ok(r[0]>=0&&r[1]>=0&&r[0]+r[2]<=1440&&r[1]+r[3]<=1000);assert.ok(sop.includes('data-native-control="'+label+'" data-native-rect="'+r.join(',')+'"'));}}
+ assert.match(sop,/真正系統選檔視窗/);
+});
