@@ -1,0 +1,287 @@
+[
+  {
+    "image": "assets/context-desktop-main-start-01.png",
+    "old": "輸入 HNO3",
+    "new": "輸入要查詢的氣體"
+  },
+  {
+    "image": "assets/context-desktop-main-start-01.png",
+    "old": "按查詢",
+    "new": "查詢氣體偵測資料"
+  },
+  {
+    "image": "assets/context-mobile-main-start-01.png",
+    "old": "輸入 HNO3",
+    "new": "輸入要查詢的氣體"
+  },
+  {
+    "image": "assets/context-mobile-main-start-01.png",
+    "old": "按查詢",
+    "new": "查詢氣體偵測資料"
+  },
+  {
+    "image": "assets/context-desktop-main-other-03.png",
+    "old": "點開其他關聯",
+    "new": "查看其他已知氣體關聯"
+  },
+  {
+    "image": "assets/context-desktop-main-reverse-04.png",
+    "old": "輸入 1-410-070",
+    "new": "輸入紙帶料號"
+  },
+  {
+    "image": "assets/context-desktop-main-reverse-04.png",
+    "old": "按反查",
+    "new": "依紙帶料號反查"
+  },
+  {
+    "image": "assets/context-mobile-main-other-03.png",
+    "old": "點開其他關聯",
+    "new": "查看其他已知氣體關聯"
+  },
+  {
+    "image": "assets/context-mobile-main-reverse-04.png",
+    "old": "輸入 1-410-070",
+    "new": "輸入紙帶料號"
+  },
+  {
+    "image": "assets/context-mobile-main-reverse-04.png",
+    "old": "按反查",
+    "new": "依紙帶料號反查"
+  },
+  {
+    "image": "assets/context-desktop-main-overview-05.png",
+    "old": "點開總覽",
+    "new": "查看全部偵測資料"
+  },
+  {
+    "image": "assets/context-desktop-main-management-06.png",
+    "old": "改紀錄時按",
+    "new": "編輯氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-main-management-06.png",
+    "old": "改欄位時按",
+    "new": "管理查詢欄位"
+  },
+  {
+    "image": "assets/context-desktop-main-management-06.png",
+    "old": "改照片時按",
+    "new": "管理關聯照片"
+  },
+  {
+    "image": "assets/context-desktop-main-management-06.png",
+    "old": "先匯出 JSON",
+    "new": "備份目前設定"
+  },
+  {
+    "image": "assets/context-desktop-main-management-06.png",
+    "old": "選備份匯入",
+    "new": "選要還原的備份"
+  },
+  {
+    "image": "assets/context-desktop-backup-ready-03.png",
+    "old": "按匯出完整設定(JSON)",
+    "new": "下載完整設定備份"
+  },
+  {
+    "image": "assets/context-desktop-backup-import-04.png",
+    "old": "按匯入並覆蓋",
+    "new": "確認用備份取代設定"
+  },
+  {
+    "image": "assets/context-mobile-main-overview-05.png",
+    "old": "點開總覽",
+    "new": "查看全部偵測資料"
+  },
+  {
+    "image": "assets/context-mobile-main-management-06.png",
+    "old": "改紀錄時按",
+    "new": "編輯氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-main-management-06.png",
+    "old": "改欄位時按",
+    "new": "管理查詢欄位"
+  },
+  {
+    "image": "assets/context-mobile-main-management-06.png",
+    "old": "改照片時按",
+    "new": "管理關聯照片"
+  },
+  {
+    "image": "assets/context-mobile-main-management-06.png",
+    "old": "先匯出 JSON",
+    "new": "備份目前設定"
+  },
+  {
+    "image": "assets/context-mobile-main-management-06.png",
+    "old": "選備份匯入",
+    "new": "選要還原的備份"
+  },
+  {
+    "image": "assets/context-mobile-backup-ready-03.png",
+    "old": "按匯出完整設定(JSON)",
+    "new": "下載完整設定備份"
+  },
+  {
+    "image": "assets/context-mobile-backup-import-04.png",
+    "old": "按匯入並覆蓋",
+    "new": "確認用備份取代設定"
+  },
+  {
+    "image": "native-picker-assets/native-backup-selected.png",
+    "old": "按 Open／開啟",
+    "new": "開啟所選備份檔"
+  },
+  {
+    "image": "assets/context-desktop-query-actions-07.png",
+    "old": "清空查詢",
+    "new": "清除已輸入的查詢"
+  },
+  {
+    "image": "assets/context-desktop-query-actions-07.png",
+    "old": "開啟查詢管理",
+    "new": "管理查詢顯示"
+  },
+  {
+    "image": "assets/context-desktop-query-display-08.png",
+    "old": "拖曳字體大小",
+    "new": "調整查詢文字大小"
+  },
+  {
+    "image": "assets/context-desktop-query-display-08.png",
+    "old": "重設字體",
+    "new": "恢復預設文字大小"
+  },
+  {
+    "image": "assets/context-mobile-query-actions-07.png",
+    "old": "清空查詢",
+    "new": "清除已輸入的查詢"
+  },
+  {
+    "image": "assets/context-mobile-query-actions-07.png",
+    "old": "開啟查詢管理",
+    "new": "管理查詢顯示"
+  },
+  {
+    "image": "assets/context-mobile-query-display-08.png",
+    "old": "拖曳字體大小",
+    "new": "調整查詢文字大小"
+  },
+  {
+    "image": "assets/context-mobile-query-display-08.png",
+    "old": "重設字體",
+    "new": "恢復預設文字大小"
+  },
+  {
+    "image": "assets/context-desktop-overview-actions-09.png",
+    "old": "新增一列",
+    "new": "新增一筆氣體資料"
+  },
+  {
+    "image": "assets/context-mobile-overview-actions-09.png",
+    "old": "新增一列",
+    "new": "新增一筆氣體資料"
+  },
+  {
+    "image": "assets/context-desktop-field-create-01.png",
+    "old": "輸入欄名",
+    "new": "填寫新欄位名稱"
+  },
+  {
+    "image": "assets/context-desktop-field-create-01.png",
+    "old": "新增欄位",
+    "new": "加入查詢資料欄位"
+  },
+  {
+    "image": "assets/context-desktop-field-create-01.png",
+    "old": "套用設定",
+    "new": "儲存並套用欄位設定"
+  },
+  {
+    "image": "assets/context-desktop-field-order-02.png",
+    "old": "選文字／勾選",
+    "new": "選擇欄位輸入方式"
+  },
+  {
+    "image": "assets/context-desktop-field-order-02.png",
+    "old": "點色塊",
+    "new": "設定欄位背景色"
+  },
+  {
+    "image": "assets/context-desktop-field-order-02.png",
+    "old": "按 × 刪欄",
+    "new": "移除不需的欄位"
+  },
+  {
+    "image": "assets/context-desktop-field-color-03.png",
+    "old": "按無色清除",
+    "new": "清除欄位背景色"
+  },
+  {
+    "image": "assets/context-desktop-field-color-selected-01.png",
+    "old": "套用設定",
+    "new": "儲存並套用欄位設定"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "選文字／勾選",
+    "new": "選擇欄位輸入方式"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "點色塊",
+    "new": "設定欄位背景色"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "按 × 刪欄",
+    "new": "移除不需的欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "輸入欄名",
+    "new": "填寫新欄位名稱"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "新增欄位",
+    "new": "加入查詢資料欄位"
+  },
+  {
+    "image": "assets/context-mobile-field-create-01.png",
+    "old": "套用設定",
+    "new": "儲存並套用欄位設定"
+  },
+  {
+    "image": "assets/context-mobile-field-color-03.png",
+    "old": "按無色清除",
+    "new": "清除欄位背景色"
+  },
+  {
+    "image": "assets/context-mobile-field-color-selected-01.png",
+    "old": "套用設定",
+    "new": "儲存並套用欄位設定"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "選欄位",
+    "new": "選擇照片要關聯的欄位"
+  },
+  {
+    "image": "assets/context-desktop-photo-selection-15.png",
+    "old": "選本機照片",
+    "new": "選擇要關聯的照片"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "選欄位",
+    "new": "選擇照片要關聯的欄位"
+  },
+  {
+    "image": "assets/context-mobile-photo-selection-15.png",
+    "old": "選本機照片",
+    "new": "選擇要關聯的照片"
+  }
+]
