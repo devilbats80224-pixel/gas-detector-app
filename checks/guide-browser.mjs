@@ -27,10 +27,10 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
    assert.equal(await page.locator('.native-picker-shot').count(),2);
-   assert.equal(await page.locator('.native-picker-shot').evaluateAll(es=>es.every(e=>{const c=e.querySelector('.native-picker-capture'),i=c.querySelector('img'),r=c.getBoundingClientRect(),scale=r.width/i.naturalWidth;return i.naturalWidth===1440&&i.naturalHeight===1000&&e.querySelector('.shot-instruction').textContent.trim()&&e.querySelector('.shot-next').textContent.trim()&&[...c.querySelectorAll('.native-picker-box')].every(z=>{const [x,y,w,h]=z.dataset.nativeRect.split(',').map(Number),b=z.getBoundingClientRect(),s=getComputedStyle(z);return Math.abs(b.left-(r.left+x*scale))<1&&Math.abs(b.top-(r.top+y*scale))<1&&Math.abs(b.width-w*scale)<1&&Math.abs(b.height-h*scale)<1&&s.outlineColor==='rgb(240, 0, 32)'&&z.dataset.number})})),true,'actual native picker source readback and numbered boxes');
+   assert.equal(await page.locator('.native-picker-shot').evaluateAll(es=>es.every(e=>{const c=e.querySelector('.native-picker-capture'),i=c.querySelector('img'),r=c.getBoundingClientRect(),scale=r.width/i.naturalWidth;return i.naturalWidth===1440&&i.naturalHeight===1000&&e.querySelector('.local-red-action').textContent.trim()&&e.querySelector('.shot-next').textContent.trim()&&[...c.querySelectorAll('.native-picker-box')].every(z=>{const [x,y,w,h]=z.dataset.nativeRect.split(',').map(Number),b=z.getBoundingClientRect(),s=getComputedStyle(z);return Math.abs(b.left-(r.left+x*scale))<1&&Math.abs(b.top-(r.top+y*scale))<1&&Math.abs(b.width-w*scale)<1&&Math.abs(b.height-h*scale)<1&&s.outlineColor==='rgb(240, 0, 32)'&&z.dataset.number})})),true,'actual native picker source readback and numbered boxes');
    assert.equal(await page.locator('.recycle-capture img').count(),2);
    assert.equal(await page.locator('.recycle-capture span[data-number]').count(),4);
-   assert.equal(await page.locator('.recycle-visual .shot-instruction').count(),2);
+   assert.equal(await page.locator('.recycle-visual .local-red-action').count(),4);
    assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
    const result=await page.evaluate(()=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
@@ -44,12 +44,12 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
-     const instruction=f.querySelector('.shot-instruction'),next=f.querySelector('.shot-next');
-     const ib=instruction?.getBoundingClientRect(),nb=next?.getBoundingClientRect();
-     if(!instruction||!next||!instruction.textContent.trim()||!next.textContent.trim()||getComputedStyle(instruction).color!=='rgb(183, 0, 25)'||ib.bottom>a.top+1||nb.top<a.bottom-1||ib.right>innerWidth+.5||nb.right>innerWidth+.5)mistakes.push(id+':step-guidance');
+     const plane=c.parentElement,next=f.querySelector('.shot-next'),pb=plane.getBoundingClientRect(),nb=next?.getBoundingClientRect(),actions=[...plane.querySelectorAll('.local-red-action')];
+     if(!next||!next.textContent.trim()||nb.top<pb.bottom-1||nb.right>innerWidth+.5||actions.length!==c.querySelectorAll('.red-box').length||f.querySelector('.shot-instruction'))mistakes.push(id+':step-guidance');
+     for(const z of actions){const zb=z.getBoundingClientRect(),sr=rect(z.dataset.sourceRect),ar=rect(z.dataset.actionRect),scale=a.width/rect(c.dataset.crop)[2],r=[a.left+ar[0]*scale,a.top+ar[1]*scale,ar[2]*scale,ar[3]*scale];if(!z.textContent.trim()||getComputedStyle(z).color!=='rgb(183, 0, 25)'||!near(zb.left,r[0])||!near(zb.top,r[1])||!near(zb.width,r[2])||!near(zb.height,r[3])||zb.left<pb.left-1||zb.right>pb.right+1||zb.top<pb.top-1||zb.bottom>pb.bottom+1||z.dataset.number!==c.querySelectorAll('.red-box')[Number(z.dataset.number)-1].dataset.number)mistakes.push(id+':local-action');}
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
      if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
-     if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
+     if(pb.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
      for(const r of c.querySelectorAll('.red-box')){
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
       if(!r.dataset.badge||!r.dataset.leader||r.dataset.plain==='true')mistakes.push(id+':missing-safe-number-placement');

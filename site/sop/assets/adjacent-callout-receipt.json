@@ -1,0 +1,2699 @@
+{
+  "schema": "adjacent-source-control-v1",
+  "images": [
+    {
+      "file": "assets/context-desktop-main-start-01.png",
+      "rows": [
+        {
+          "label": "1 輸入 HNO3",
+          "rect": [
+            412,
+            94,
+            111,
+            23
+          ],
+          "sourceRect": [
+            30,
+            119,
+            518,
+            48
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按查詢",
+          "rect": [
+            70,
+            442,
+            78,
+            23
+          ],
+          "sourceRect": [
+            30,
+            380,
+            60,
+            42
+          ],
+          "side": "bottom",
+          "gap": 20,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-start-01.png",
+      "rows": [
+        {
+          "label": "1 輸入 HNO3",
+          "rect": [
+            76,
+            87,
+            98,
+            21
+          ],
+          "sourceRect": [
+            20,
+            110,
+            350,
+            52
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 按查詢",
+          "rect": [
+            25,
+            446,
+            70,
+            21
+          ],
+          "sourceRect": [
+            20,
+            390,
+            286,
+            50
+          ],
+          "side": "bottom",
+          "gap": 6,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-main-result-02.png",
+      "rows": [
+        {
+          "label": "1 核對氣體、偵測器、紙帶與備註",
+          "rect": [
+            220,
+            419,
+            265,
+            23
+          ],
+          "sourceRect": [
+            43,
+            444,
+            800,
+            55
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-main-other-03.png",
+      "rows": [
+        {
+          "label": "1 點開其他關聯",
+          "rect": [
+            245,
+            521,
+            129,
+            23
+          ],
+          "sourceRect": [
+            43,
+            502,
+            200,
+            56
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-main-reverse-04.png",
+      "rows": [
+        {
+          "label": "1 輸入 1-410-070",
+          "rect": [
+            112,
+            731,
+            160,
+            23
+          ],
+          "sourceRect": [
+            30,
+            680,
+            1040,
+            49
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按反查",
+          "rect": [
+            94,
+            766,
+            78,
+            23
+          ],
+          "sourceRect": [
+            30,
+            732,
+            62,
+            44
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 核對反查結果",
+          "rect": [
+            43,
+            836,
+            129,
+            23
+          ],
+          "sourceRect": [
+            43,
+            796,
+            333,
+            38
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-result-02.png",
+      "rows": [
+        {
+          "label": "1 核對氣體、偵測器、紙帶與備註",
+          "rect": [
+            31,
+            287,
+            235,
+            21
+          ],
+          "sourceRect": [
+            31,
+            310,
+            322,
+            86
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-other-03.png",
+      "rows": [
+        {
+          "label": "1 點開其他關聯",
+          "rect": [
+            183,
+            418,
+            115,
+            21
+          ],
+          "sourceRect": [
+            31,
+            400,
+            150,
+            44
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-reverse-04.png",
+      "rows": [
+        {
+          "label": "1 輸入 1-410-070",
+          "rect": [
+            103,
+            305,
+            142,
+            21
+          ],
+          "sourceRect": [
+            20,
+            251,
+            350,
+            52
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 按反查",
+          "rect": [
+            85,
+            340,
+            70,
+            21
+          ],
+          "sourceRect": [
+            20,
+            307,
+            63,
+            50
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "3 核對反查結果",
+          "rect": [
+            31,
+            452,
+            115,
+            21
+          ],
+          "sourceRect": [
+            31,
+            376,
+            251,
+            74
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-main-overview-05.png",
+      "rows": [
+        {
+          "label": "1 點開總覽",
+          "rect": [
+            31,
+            817,
+            95,
+            23
+          ],
+          "sourceRect": [
+            30,
+            842,
+            114,
+            44
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-main-management-06.png",
+      "rows": [
+        {
+          "label": "1 改紀錄時按",
+          "rect": [
+            410,
+            817,
+            112,
+            23
+          ],
+          "sourceRect": [
+            411,
+            842,
+            115,
+            44
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 改欄位時按",
+          "rect": [
+            528,
+            799,
+            112,
+            23
+          ],
+          "sourceRect": [
+            529,
+            842,
+            89,
+            44
+          ],
+          "side": "top",
+          "gap": 20,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 改照片時按",
+          "rect": [
+            641,
+            799,
+            112,
+            23
+          ],
+          "sourceRect": [
+            621,
+            842,
+            89,
+            44
+          ],
+          "side": "top",
+          "gap": 20,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "4 先匯出 JSON",
+          "rect": [
+            756,
+            799,
+            128,
+            23
+          ],
+          "sourceRect": [
+            713,
+            842,
+            160,
+            44
+          ],
+          "side": "top",
+          "gap": 20,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "5 選備份匯入",
+          "rect": [
+            885,
+            799,
+            112,
+            23
+          ],
+          "sourceRect": [
+            877,
+            842,
+            101,
+            44
+          ],
+          "side": "top",
+          "gap": 20,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "6 需要時還原預設",
+          "rect": [
+            953,
+            774,
+            146,
+            23
+          ],
+          "sourceRect": [
+            982,
+            842,
+            88,
+            44
+          ],
+          "side": "top",
+          "gap": 45,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-backup-ready-03.png",
+      "rows": [
+        {
+          "label": "1 按匯出完整設定(JSON)",
+          "rect": [
+            730,
+            817,
+            205,
+            23
+          ],
+          "sourceRect": [
+            713,
+            842,
+            160,
+            44
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-backup-import-04.png",
+      "rows": [
+        {
+          "label": "1 按匯入並覆蓋",
+          "rect": [
+            895,
+            817,
+            129,
+            23
+          ],
+          "sourceRect": [
+            877,
+            842,
+            101,
+            44
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-backup-restore-result-05.png",
+      "rows": [
+        {
+          "label": "1 核對回復後色彩與原紀錄",
+          "rect": [
+            682,
+            285,
+            214,
+            23
+          ],
+          "sourceRect": [
+            683,
+            310,
+            160,
+            55
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-overview-05.png",
+      "rows": [
+        {
+          "label": "1 點開總覽",
+          "rect": [
+            19,
+            478,
+            85,
+            21
+          ],
+          "sourceRect": [
+            20,
+            501,
+            125,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-main-management-06.png",
+      "rows": [
+        {
+          "label": "1 改紀錄時按",
+          "rect": [
+            160,
+            154,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            177,
+            350,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 改欄位時按",
+          "rect": [
+            -104,
+            243,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            229,
+            350,
+            50
+          ],
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "3 改照片時按",
+          "rect": [
+            -104,
+            295,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            281,
+            350,
+            50
+          ],
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "4 先匯出 JSON",
+          "rect": [
+            -117,
+            347,
+            113,
+            21
+          ],
+          "sourceRect": [
+            20,
+            333,
+            350,
+            50
+          ],
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "5 選備份匯入",
+          "rect": [
+            70,
+            493,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            385,
+            350,
+            50
+          ],
+          "side": "bottom",
+          "gap": 58,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "6 需要時還原預設",
+          "rect": [
+            172,
+            489,
+            130,
+            21
+          ],
+          "sourceRect": [
+            20,
+            437,
+            350,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        117,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-backup-ready-03.png",
+      "rows": [
+        {
+          "label": "1 按匯出完整設定(JSON)",
+          "rect": [
+            -186,
+            514,
+            182,
+            21
+          ],
+          "sourceRect": [
+            20,
+            500,
+            350,
+            50
+          ],
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        }
+      ],
+      "margin": [
+        186,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-backup-import-04.png",
+      "rows": [
+        {
+          "label": "1 按匯入並覆蓋",
+          "rect": [
+            25,
+            608,
+            115,
+            21
+          ],
+          "sourceRect": [
+            20,
+            552,
+            350,
+            50
+          ],
+          "side": "bottom",
+          "gap": 6,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/native-backup-open.png",
+      "rows": [
+        {
+          "label": "1 找到備份資料夾",
+          "rect": [
+            329,
+            196,
+            146,
+            23
+          ],
+          "sourceRect": [
+            328,
+            167,
+            140,
+            27
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/native-backup-selected.png",
+      "rows": [
+        {
+          "label": "1 核對備份檔名",
+          "rect": [
+            372,
+            140,
+            129,
+            23
+          ],
+          "sourceRect": [
+            330,
+            103,
+            948,
+            35
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按 Open／開啟",
+          "rect": [
+            1187,
+            927,
+            145,
+            23
+          ],
+          "sourceRect": [
+            1188,
+            878,
+            90,
+            37
+          ],
+          "side": "bottom",
+          "gap": 12,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-query-actions-07.png",
+      "rows": [
+        {
+          "label": "1 清空查詢",
+          "rect": [
+            95,
+            96,
+            95,
+            23
+          ],
+          "sourceRect": [
+            94,
+            127,
+            48,
+            44
+          ],
+          "side": "top",
+          "gap": 8,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 開啟查詢管理",
+          "rect": [
+            236,
+            161,
+            129,
+            23
+          ],
+          "sourceRect": [
+            146,
+            127,
+            88,
+            44
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-query-display-08.png",
+      "rows": [
+        {
+          "label": "1 勾選顯示欄位",
+          "rect": [
+            217,
+            356,
+            129,
+            23
+          ],
+          "sourceRect": [
+            199,
+            381,
+            702,
+            43
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 拖曳字體大小",
+          "rect": [
+            199,
+            636,
+            129,
+            23
+          ],
+          "sourceRect": [
+            199,
+            611,
+            226,
+            23
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 重設字體",
+          "rect": [
+            516,
+            576,
+            95,
+            23
+          ],
+          "sourceRect": [
+            497,
+            601,
+            62,
+            43
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "4 關閉回查詢",
+          "rect": [
+            817,
+            278,
+            112,
+            23
+          ],
+          "sourceRect": [
+            854,
+            233,
+            62,
+            43
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-query-actions-07.png",
+      "rows": [
+        {
+          "label": "1 清空查詢",
+          "rect": [
+            226,
+            278,
+            85,
+            21
+          ],
+          "sourceRect": [
+            308,
+            307,
+            62,
+            50
+          ],
+          "side": "top",
+          "gap": 8,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 開啟查詢管理",
+          "rect": [
+            58,
+            454,
+            115,
+            21
+          ],
+          "sourceRect": [
+            20,
+            359,
+            350,
+            50
+          ],
+          "side": "bottom",
+          "gap": 45,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-query-display-08.png",
+      "rows": [
+        {
+          "label": "1 勾選顯示欄位",
+          "rect": [
+            40,
+            182,
+            115,
+            21
+          ],
+          "sourceRect": [
+            22,
+            205,
+            346,
+            67
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 拖曳字體大小",
+          "rect": [
+            124,
+            473,
+            115,
+            21
+          ],
+          "sourceRect": [
+            22,
+            496,
+            346,
+            23
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "3 重設字體",
+          "rect": [
+            85,
+            577,
+            85,
+            21
+          ],
+          "sourceRect": [
+            86,
+            525,
+            63,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "4 關閉回查詢",
+          "rect": [
+            290,
+            61,
+            100,
+            21
+          ],
+          "sourceRect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-overview-actions-09.png",
+      "rows": [
+        {
+          "label": "1 新增一列",
+          "rect": [
+            43,
+            865,
+            95,
+            23
+          ],
+          "sourceRect": [
+            43,
+            820,
+            101,
+            43
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 取消未存草稿",
+          "rect": [
+            529,
+            77,
+            129,
+            23
+          ],
+          "sourceRect": [
+            529,
+            102,
+            89,
+            43
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 核對後儲存",
+          "rect": [
+            412,
+            78,
+            112,
+            23
+          ],
+          "sourceRect": [
+            413,
+            103,
+            113,
+            41
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-overview-row-10.png",
+      "rows": [
+        {
+          "label": "1 刪除所選列",
+          "rect": [
+            930,
+            510,
+            112,
+            23
+          ],
+          "sourceRect": [
+            931,
+            469,
+            55,
+            39
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-overview-actions-09.png",
+      "rows": [
+        {
+          "label": "1 新增一列",
+          "rect": [
+            79,
+            543,
+            85,
+            21
+          ],
+          "sourceRect": [
+            29,
+            566,
+            109,
+            51
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-overview-actions-10.png",
+      "rows": [
+        {
+          "label": "1 取消未存草稿",
+          "rect": [
+            25,
+            363,
+            115,
+            21
+          ],
+          "sourceRect": [
+            20,
+            307,
+            350,
+            50
+          ],
+          "side": "bottom",
+          "gap": 6,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 核對後儲存",
+          "rect": [
+            160,
+            232,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            255,
+            350,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-overview-row-11.png",
+      "rows": [
+        {
+          "label": "1 刪除所選列",
+          "rect": [
+            265,
+            385,
+            100,
+            21
+          ],
+          "sourceRect": [
+            266,
+            349,
+            50,
+            34
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-create-01.png",
+      "rows": [
+        {
+          "label": "1 輸入欄名",
+          "rect": [
+            340,
+            372,
+            95,
+            23
+          ],
+          "sourceRect": [
+            117,
+            322,
+            866,
+            48
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 新增欄位",
+          "rect": [
+            136,
+            475,
+            95,
+            23
+          ],
+          "sourceRect": [
+            117,
+            374,
+            88,
+            43
+          ],
+          "side": "bottom",
+          "gap": 58,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 套用設定",
+          "rect": [
+            323,
+            406,
+            95,
+            23
+          ],
+          "sourceRect": [
+            209,
+            375,
+            112,
+            41
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-order-02.png",
+      "rows": [
+        {
+          "label": "1 拖曳 ≡ 排序",
+          "rect": [
+            -136,
+            199,
+            132,
+            23
+          ],
+          "sourceRect": [
+            117,
+            190,
+            46,
+            42
+          ],
+          "side": "left",
+          "gap": 117,
+          "mode": "margin",
+          "font": 17
+        },
+        {
+          "label": "2 選文字／勾選",
+          "rect": [
+            636,
+            198,
+            129,
+            23
+          ],
+          "sourceRect": [
+            771,
+            191,
+            118,
+            40
+          ],
+          "side": "left",
+          "gap": 6,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 點色塊",
+          "rect": [
+            816,
+            133,
+            78,
+            23
+          ],
+          "sourceRect": [
+            891,
+            190,
+            44,
+            42
+          ],
+          "side": "top",
+          "gap": 34,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "4 按 × 刪欄",
+          "rect": [
+            894,
+            109,
+            115,
+            23
+          ],
+          "sourceRect": [
+            937,
+            190,
+            46,
+            42
+          ],
+          "side": "top",
+          "gap": 58,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "5 關閉欄位管理",
+          "rect": [
+            803,
+            75,
+            129,
+            23
+          ],
+          "sourceRect": [
+            934,
+            59,
+            62,
+            43
+          ],
+          "side": "left",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        136,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-color-03.png",
+      "rows": [
+        {
+          "label": "1 點色盤選色",
+          "rect": [
+            650,
+            240,
+            112,
+            23
+          ],
+          "sourceRect": [
+            796,
+            239,
+            48,
+            42
+          ],
+          "side": "left",
+          "gap": 34,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按無色清除",
+          "rect": [
+            845,
+            326,
+            112,
+            23
+          ],
+          "sourceRect": [
+            846,
+            239,
+            44,
+            42
+          ],
+          "side": "bottom",
+          "gap": 45,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-values-04.png",
+      "rows": [
+        {
+          "label": "1 選既有內容",
+          "rect": [
+            154,
+            400,
+            112,
+            23
+          ],
+          "sourceRect": [
+            104,
+            425,
+            802,
+            49
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 核對後刪除",
+          "rect": [
+            898,
+            476,
+            112,
+            23
+          ],
+          "sourceRect": [
+            908,
+            426,
+            88,
+            48
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-color-selected-01.png",
+      "rows": [
+        {
+          "label": "1 確認色塊已變色",
+          "rect": [
+            862,
+            378,
+            146,
+            23
+          ],
+          "sourceRect": [
+            891,
+            278,
+            44,
+            42
+          ],
+          "side": "bottom",
+          "gap": 58,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 套用設定",
+          "rect": [
+            323,
+            394,
+            95,
+            23
+          ],
+          "sourceRect": [
+            209,
+            375,
+            112,
+            41
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-field-color-result-02.png",
+      "rows": [
+        {
+          "label": "1 核對有色備註",
+          "rect": [
+            683,
+            419,
+            129,
+            23
+          ],
+          "sourceRect": [
+            683,
+            444,
+            160,
+            55
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-field-create-01.png",
+      "rows": [
+        {
+          "label": "1 拖曳 ≡ 排序",
+          "rect": [
+            -121,
+            182,
+            117,
+            21
+          ],
+          "sourceRect": [
+            20,
+            172,
+            42,
+            42
+          ],
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "2 選文字／勾選",
+          "rect": [
+            196,
+            100,
+            115,
+            21
+          ],
+          "sourceRect": [
+            197,
+            179,
+            95,
+            28
+          ],
+          "side": "top",
+          "gap": 58,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "3 點色塊",
+          "rect": [
+            216,
+            157,
+            70,
+            21
+          ],
+          "sourceRect": [
+            290,
+            172,
+            40,
+            42
+          ],
+          "side": "left",
+          "gap": 4,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "4 按 × 刪欄",
+          "rect": [
+            394,
+            182,
+            102,
+            21
+          ],
+          "sourceRect": [
+            328,
+            172,
+            42,
+            42
+          ],
+          "side": "right",
+          "gap": 20,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "5 輸入欄名",
+          "rect": [
+            256,
+            358,
+            85,
+            21
+          ],
+          "sourceRect": [
+            20,
+            304,
+            350,
+            52
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "6 新增欄位",
+          "rect": [
+            58,
+            468,
+            85,
+            21
+          ],
+          "sourceRect": [
+            20,
+            360,
+            94,
+            50
+          ],
+          "side": "bottom",
+          "gap": 58,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "7 套用設定",
+          "rect": [
+            242,
+            387,
+            85,
+            21
+          ],
+          "sourceRect": [
+            117,
+            360,
+            123,
+            50
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        121,
+        0,
+        106,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-field-color-03.png",
+      "rows": [
+        {
+          "label": "1 點色盤選色",
+          "rect": [
+            394,
+            231,
+            100,
+            21
+          ],
+          "sourceRect": [
+            191,
+            221,
+            48,
+            42
+          ],
+          "side": "right",
+          "gap": 151,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "2 按無色清除",
+          "rect": [
+            394,
+            255,
+            100,
+            21
+          ],
+          "sourceRect": [
+            241,
+            221,
+            49,
+            42
+          ],
+          "side": "right",
+          "gap": 100,
+          "mode": "margin",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        104,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-field-values-04.png",
+      "rows": [
+        {
+          "label": "1 選既有內容",
+          "rect": [
+            61,
+            293,
+            100,
+            21
+          ],
+          "sourceRect": [
+            9,
+            316,
+            372,
+            31
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 核對後刪除",
+          "rect": [
+            73,
+            401,
+            100,
+            21
+          ],
+          "sourceRect": [
+            9,
+            349,
+            372,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "3 關閉欄位管理",
+          "rect": [
+            201,
+            28,
+            115,
+            21
+          ],
+          "sourceRect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "side": "left",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-field-color-selected-01.png",
+      "rows": [
+        {
+          "label": "1 確認色塊已變色",
+          "rect": [
+            259,
+            360,
+            130,
+            21
+          ],
+          "sourceRect": [
+            290,
+            260,
+            40,
+            42
+          ],
+          "side": "bottom",
+          "gap": 58,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 套用設定",
+          "rect": [
+            242,
+            384,
+            85,
+            21
+          ],
+          "sourceRect": [
+            117,
+            360,
+            123,
+            50
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-field-color-result-02.png",
+      "rows": [
+        {
+          "label": "1 核對有色備註",
+          "rect": [
+            252,
+            579,
+            115,
+            21
+          ],
+          "sourceRect": [
+            235,
+            533,
+            118,
+            44
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-photo-selection-15.png",
+      "rows": [
+        {
+          "label": "1 選欄位",
+          "rect": [
+            94,
+            133,
+            78,
+            23
+          ],
+          "sourceRect": [
+            36,
+            158,
+            509,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 選對應項目",
+          "rect": [
+            572,
+            210,
+            112,
+            23
+          ],
+          "sourceRect": [
+            555,
+            158,
+            509,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "3 選顯示尺寸",
+          "rect": [
+            904,
+            620,
+            112,
+            23
+          ],
+          "sourceRect": [
+            905,
+            645,
+            146,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "4 選本機照片",
+          "rect": [
+            124,
+            223,
+            112,
+            23
+          ],
+          "sourceRect": [
+            36,
+            248,
+            259,
+            28
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "5 關閉照片管理",
+          "rect": [
+            948,
+            126,
+            129,
+            23
+          ],
+          "sourceRect": [
+            1002,
+            80,
+            62,
+            44
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-photo-actions-16.png",
+      "rows": [
+        {
+          "label": "1 刪指定照片",
+          "rect": [
+            58,
+            592,
+            112,
+            23
+          ],
+          "sourceRect": [
+            58,
+            550,
+            198,
+            40
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 確認後清除該項目全部照片",
+          "rect": [
+            187,
+            323,
+            231,
+            23
+          ],
+          "sourceRect": [
+            36,
+            277,
+            166,
+            44
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-photo-selection-15.png",
+      "rows": [
+        {
+          "label": "1 選欄位",
+          "rect": [
+            67,
+            77,
+            70,
+            21
+          ],
+          "sourceRect": [
+            9,
+            100,
+            372,
+            31
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 選對應項目",
+          "rect": [
+            82,
+            203,
+            100,
+            21
+          ],
+          "sourceRect": [
+            9,
+            170,
+            372,
+            31
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "3 選本機照片",
+          "rect": [
+            184,
+            219,
+            100,
+            21
+          ],
+          "sourceRect": [
+            9,
+            242,
+            244,
+            24
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "4 關閉照片管理",
+          "rect": [
+            275,
+            61,
+            115,
+            21
+          ],
+          "sourceRect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-photo-selection-16.png",
+      "rows": [
+        {
+          "label": "1 選顯示尺寸",
+          "rect": [
+            79,
+            462,
+            100,
+            21
+          ],
+          "sourceRect": [
+            20,
+            485,
+            350,
+            31
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-mobile-photo-actions-17.png",
+      "rows": [
+        {
+          "label": "1 刪指定照片",
+          "rect": [
+            28,
+            408,
+            100,
+            21
+          ],
+          "sourceRect": [
+            29,
+            373,
+            332,
+            33
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 確認後清除該項目全部照片",
+          "rect": [
+            184,
+            78,
+            205,
+            21
+          ],
+          "sourceRect": [
+            9,
+            101,
+            186,
+            50
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "assets/context-desktop-image-viewer-17.png",
+      "rows": [
+        {
+          "label": "1 縮小圖片",
+          "rect": [
+            247,
+            904,
+            95,
+            23
+          ],
+          "sourceRect": [
+            272,
+            814,
+            45,
+            39
+          ],
+          "side": "bottom",
+          "gap": 47,
+          "mode": "margin",
+          "font": 17
+        },
+        {
+          "label": "2 放大圖片",
+          "rect": [
+            630,
+            904,
+            95,
+            23
+          ],
+          "sourceRect": [
+            655,
+            814,
+            45,
+            39
+          ],
+          "side": "bottom",
+          "gap": 47,
+          "mode": "margin",
+          "font": 17
+        },
+        {
+          "label": "3 拖拉倍率",
+          "rect": [
+            438,
+            904,
+            95,
+            23
+          ],
+          "sourceRect": [
+            323,
+            822,
+            326,
+            23
+          ],
+          "side": "bottom",
+          "gap": 55,
+          "mode": "margin",
+          "font": 17
+        },
+        {
+          "label": "4 重設倍率",
+          "rect": [
+            751,
+            904,
+            95,
+            23
+          ],
+          "sourceRect": [
+            770,
+            814,
+            58,
+            39
+          ],
+          "side": "bottom",
+          "gap": 47,
+          "mode": "margin",
+          "font": 17
+        },
+        {
+          "label": "5 關閉圖片",
+          "rect": [
+            1005,
+            -27,
+            95,
+            23
+          ],
+          "sourceRect": [
+            1036,
+            17,
+            47,
+            39
+          ],
+          "side": "top",
+          "gap": 17,
+          "mode": "margin",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        27,
+        0,
+        27
+      ]
+    },
+    {
+      "file": "assets/context-mobile-image-viewer-18.png",
+      "rows": [
+        {
+          "label": "1 縮小圖片",
+          "rect": [
+            -89,
+            570,
+            85,
+            21
+          ],
+          "sourceRect": [
+            27,
+            564,
+            43,
+            33
+          ],
+          "side": "left",
+          "gap": 27,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "2 放大圖片",
+          "rect": [
+            93,
+            668,
+            85,
+            21
+          ],
+          "sourceRect": [
+            114,
+            599,
+            43,
+            33
+          ],
+          "side": "bottom",
+          "gap": 32,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "3 拖拉倍率",
+          "rect": [
+            394,
+            570,
+            85,
+            21
+          ],
+          "sourceRect": [
+            73,
+            569,
+            288,
+            23
+          ],
+          "side": "right",
+          "gap": 29,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "4 重設倍率",
+          "rect": [
+            206,
+            668,
+            85,
+            21
+          ],
+          "sourceRect": [
+            222,
+            599,
+            54,
+            33
+          ],
+          "side": "bottom",
+          "gap": 32,
+          "mode": "margin",
+          "font": 15
+        },
+        {
+          "label": "5 關閉圖片",
+          "rect": [
+            305,
+            -25,
+            85,
+            21
+          ],
+          "sourceRect": [
+            340,
+            7,
+            43,
+            38
+          ],
+          "side": "top",
+          "gap": 7,
+          "mode": "margin",
+          "font": 15
+        }
+      ],
+      "margin": [
+        89,
+        25,
+        89,
+        25
+      ]
+    },
+    {
+      "file": "recycle-assets/recycle-desktop.png",
+      "rows": [
+        {
+          "label": "1 還原誤刪資料",
+          "rect": [
+            121,
+            828,
+            129,
+            23
+          ],
+          "sourceRect": [
+            120,
+            789,
+            56,
+            37
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 永久刪除（需再次確認）",
+          "rect": [
+            270,
+            790,
+            214,
+            23
+          ],
+          "sourceRect": [
+            186,
+            789,
+            82,
+            37
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "recycle-assets/recycle-mobile.png",
+      "rows": [
+        {
+          "label": "1 還原誤刪資料",
+          "rect": [
+            37,
+            565,
+            115,
+            21
+          ],
+          "sourceRect": [
+            23,
+            620,
+            57,
+            44
+          ],
+          "side": "top",
+          "gap": 34,
+          "mode": "blank",
+          "font": 15
+        },
+        {
+          "label": "2 永久刪除（需再次確認）",
+          "rect": [
+            179,
+            620,
+            190,
+            21
+          ],
+          "sourceRect": [
+            90,
+            620,
+            87,
+            44
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
