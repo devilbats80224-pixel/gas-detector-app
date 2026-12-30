@@ -27,7 +27,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
    assert.equal(await page.locator('.recycle-capture img').count(),2);
-   assert.equal(await page.locator('.recycle-capture span').count(),4);
+   assert.equal(await page.locator('.recycle-capture span[data-number]').count(),4);
+   assert.equal(await page.locator('.recycle-visual .shot-instruction').count(),2);
    assert.equal(await page.locator('.recycle-capture').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right<=innerWidth+1&&[...e.querySelectorAll('span')].every(s=>{const x=s.getBoundingClientRect();return x.width>0&&x.left>=b.left-1&&x.right<=b.right+1&&x.top>=b.top-1&&x.bottom<=b.bottom+1})})),true,'recycle guide images and red control boxes fit actual viewport');
    const result=await page.evaluate(()=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
@@ -41,12 +42,15 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
+     const instruction=f.querySelector('.shot-instruction'),next=f.querySelector('.shot-next');
+     const ib=instruction?.getBoundingClientRect(),nb=next?.getBoundingClientRect();
+     if(!instruction||!next||!instruction.textContent.trim()||!next.textContent.trim()||getComputedStyle(instruction).color!=='rgb(183, 0, 25)'||ib.bottom>a.top+1||nb.top<a.bottom-1||ib.right>innerWidth+.5||nb.right>innerWidth+.5)mistakes.push(id+':step-guidance');
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
      if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
      if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
      for(const r of c.querySelectorAll('.red-box')){
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
-      if(!r.dataset.badge||!r.dataset.leader)mistakes.push(id+':missing-safe-number-placement');
+      if(!r.dataset.badge||!r.dataset.leader||r.dataset.plain==='true')mistakes.push(id+':missing-safe-number-placement');
       else {const [bx,by,bw,bh]=rect(r.dataset.badge),badge=getComputedStyle(r,'::before');if(r.dataset.plain==='true'){if([bx,by,bw,bh,...rect(r.dataset.leader)].some(v=>v!==0)||badge.display!=='none'||getComputedStyle(r,'::after').display!=='none')mistakes.push(id+':plain-outline');}else if(bx<0||by<0||bx+bw>w||by+bh>h||!near(parseFloat(badge.left),(bx-rx)*scale)||!near(parseFloat(badge.top),(by-ry)*scale)||!near(parseFloat(badge.width),bw*scale)||!near(parseFloat(badge.height),bh*scale))mistakes.push(id+':number-placement');}
       if(!r.dataset.control||!r.dataset.number||!near(z.left,a.left+(rx-x)*scale)||!near(z.top,a.top+(ry-y)*scale)||!near(z.width,rw*scale)||!near(z.height,rh*scale))mistakes.push(id+':control-rect');
       if(parseFloat(style.outlineWidth)<4||style.outlineColor!=='rgb(240, 0, 32)'||style.display==='none'||style.visibility==='hidden'||z.left<a.left-.5||z.top<a.top-.5||z.right>a.right+.5||z.bottom>a.bottom+.5)mistakes.push(id+':red-visibility');
@@ -61,7 +65,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.
    if(((mobile&&width===390)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
     mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});
-    for(const id of result.ids.filter(id=>id.startsWith(mobile?'mobile-':'desktop-'))){
+    for(const id of result.ids.filter(id=>id.startsWith(mobile?'mobile-':'desktop-')&&(!process.env.SOP_GUIDE_CAPTURE_IDS||process.env.SOP_GUIDE_CAPTURE_IDS.split(',').includes(id)))){
      assert.match(id,/^(desktop|mobile)-[0-9]{2}-[0-9]{2}$/);
      const target=page.locator('[data-figure="'+id+'"]');
      await target.scrollIntoViewIfNeeded();

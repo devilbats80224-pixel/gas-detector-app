@@ -1491,6 +1491,219 @@
         }
       ],
       "sha256": "6bc0be24ca73a420d852de7ec106abbed67faef4d087f32037a9cc3216b17c9b"
+    },
+    {
+      "filename": "context-desktop-field-color-selected-01.png",
+      "state": "field-color-selected",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "已選備註背景色",
+          "rect": [
+            891,
+            278,
+            44,
+            42
+          ],
+          "sourceRect": [
+            894,
+            281,
+            38,
+            36
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            209,
+            375,
+            112,
+            41
+          ],
+          "sourceRect": [
+            212,
+            378,
+            106,
+            35
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "a1299f99d4a2e881c1f2e4fbc6c7d8a4ca3bc4642737692bc4a5efb79bd5122a"
+    },
+    {
+      "filename": "context-desktop-field-color-result-02.png",
+      "state": "field-color-result",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "有色備註查詢結果",
+          "rect": [
+            683,
+            444,
+            160,
+            55
+          ],
+          "sourceRect": [
+            686.46875,
+            447,
+            152.921875,
+            48.796875
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "46d8ed52971c5395baa1e84422fa0870735c92a85aced43c1da32ad7a811faca"
+    },
+    {
+      "filename": "context-desktop-backup-ready-03.png",
+      "state": "backup-ready",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "匯出完成入口",
+          "rect": [
+            713,
+            842,
+            160,
+            44
+          ],
+          "sourceRect": [
+            716.828125,
+            845.90625,
+            153.171875,
+            37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "1a12d6df0d9b4e989d17ade3a5b07cc5d67e4b4e3d8a440c8716ceb12e06fead"
+    },
+    {
+      "filename": "context-desktop-backup-import-04.png",
+      "state": "backup-import",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "匯入備份入口",
+          "rect": [
+            877,
+            842,
+            101,
+            44
+          ],
+          "sourceRect": [
+            880,
+            845.90625,
+            95,
+            37
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ad19fd58ee71958d47a93b8fd69088b0dfd33be54d4c5cb57149329bdc12ac95"
+    },
+    {
+      "filename": "context-desktop-backup-restore-result-05.png",
+      "state": "backup-restore-result",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "匯入後有色備註",
+          "rect": [
+            683,
+            310,
+            160,
+            55
+          ],
+          "sourceRect": [
+            686.46875,
+            313,
+            152.921875,
+            48.796875
+          ],
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "3a73ed08b7e6ad929849f93ae2d2ac87c171ada612c7480594fe20855425154e"
     }
   ]
 }

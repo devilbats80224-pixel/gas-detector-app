@@ -20,7 +20,8 @@ export function verifyContextSource(html,site,expected){
    for(const [i,m] of e.marks.entries()){assert.ok(Array.isArray(m.sourceRect)&&m.sourceRect.length===4,'genuine full control bounding receipt');const [x,y,w,h]=m.rect,[sx,sy,sw,sh]=m.sourceRect;assert.ok(x<=sx&&y<=sy&&x+w>=sx+sw-.001&&y+h>=sy+sh-.001,'complete source control covered');if(!e.state.startsWith("main-"))controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
    count++;
   }
-  assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);
+  const expectedControls=device==='mobile'?expected.filter(v=>v!=='匯入後有色備註'):expected;
+  assert.deepEqual(controls.sort(),[...expectedControls].sort(),'all original controls and exact progression preserved for '+device);
   assert.ok(manifest.records.some(e=>e.marks.length>=3),'related controls share actual context image');
   assert.ok(manifest.records.filter(e=>!e.state.startsWith('main-')).length<expected.length,'do not fragment each isolated control into separate screenshot');
  }

@@ -8,7 +8,7 @@ import {chromium,webkit,devices} from 'playwright';
 import {contextualCapture} from './context-capture.mjs';
 import {readPublishedGuidePreset} from './published-lookup-guide.mjs';
 const site=fileURLToPath(new URL('../site/',import.meta.url)),mobile=process.env.SOP_MOBILE==='1',d=mobile?'mobile':'desktop',dir=process.env.SOP_CONTEXT_CAPTURE_DIR;
-assert.ok(dir);
+
 const app=readFileSync(resolve(site,'index.single.html')),sha=v=>createHash('sha256').update(v).digest('hex');
 const {gas,presetSHA}=readPublishedGuidePreset(site);
 const server=createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;if(path!=='/index.single.html'){res.writeHead(404);res.end();return;}res.setHeader('content-type','text/html;charset=utf-8');res.end(app);});
@@ -59,6 +59,6 @@ try{
  await capture.group('backup-restore-result',[['匯入後有色備註',result]]);
  capture.finish();
  assert.deepEqual(egress,[]);
- mkdirSync(dir,{recursive:true});writeFileSync(resolve(dir,'progression-'+d+'.json'),JSON.stringify({appSHA:sha(app),presetSHA,device:d,publicPresetOnly:true,selectedColor:color,downloadFilename:download.suggestedFilename(),actualDownloadSHA:sha(backup),actualDownloadBytes:backup.length,actualNativeFileChooser:true,actualExportDialog:'已完成匯出。',actualImportDialog:'已匯入並覆蓋',actualRestoredValue:true,actualExactOriginalText:true,actualNativeDialogNotScreenshot:true},null,2)+'\n');
+ if(dir){mkdirSync(dir,{recursive:true});writeFileSync(resolve(dir,'progression-'+d+'.json'),JSON.stringify({appSHA:sha(app),presetSHA,device:d,publicPresetOnly:true,selectedColor:color,downloadFilename:download.suggestedFilename(),actualDownloadSHA:sha(backup),actualDownloadBytes:backup.length,actualNativeFileChooser:true,actualExportDialog:'已完成匯出。',actualImportDialog:'已匯入並覆蓋',actualRestoredValue:true,actualExactOriginalText:true,actualNativeDialogNotScreenshot:true},null,2)+'\n');}
  await ctx.close();console.log('GUIDE PROGRESSION PASS: real chosen color, result, actual public-preset backup downloaded, actual file chooser import, persistent exact restored color and original text');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

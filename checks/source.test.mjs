@@ -59,7 +59,7 @@ test('actual startup code: blank default never persists; original legacy read an
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號輸入處","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'123af5b98e8a28e7604edfb0caed8fa1781f91c398ebe1da9e946ba3c8a50e95',mobile:'5dde2b835dadd8b9e8c9fe27626f50ab8ec540e90f7be4bbd821edc98ee5ab6e'};
+ const pins={desktop:'527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087',mobile:'47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
@@ -99,10 +99,10 @@ test('original reverse index follows exact current source owners, not one stale 
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,8,35).boxes>=80);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,35));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,35));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,35));
+ assert.ok(verifyGuideSource(sop,root,8,44).boxes>=80);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,44));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,44));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,44));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -113,7 +113,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "背景色", "選擇顏色", "無色", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),35);});
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "背景色", "選擇顏色", "無色", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視", "已選備註背景色","套用欄位設定","有色備註查詢結果","匯出完成入口","匯入備份入口","匯入後有色備註"]),44);});
 
 test('the grouped management screenshot has an exact action and consequence walkthrough',()=>{
  const sop=read('sop/index.html');for(const label of ['匯出完整設定(JSON)','編輯資料總覽','欄位管理','照片管理','匯入並覆蓋','還原預設'])assert.ok(sop.includes('「'+label+'」'),label);
@@ -159,11 +159,32 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
 test('each real screenshot has numbered controls, a red Chinese action band and directly adjacent next step',()=>{
  const sop=read('sop/index.html');
  const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
- assert.ok(figures.length>=35);
+ assert.ok(figures.length===44);
  for(const [,figure] of figures){
   assert.match(figure,/<div class="shot-instruction">[^<]*[\u3400-\u9fff]/);
   assert.match(figure,/<p class="shot-next">[^<]*[\u3400-\u9fff]/);
   assert.doesNotMatch(figure,/data-plain="true"/);
  }
  assert.match(read('sop/guide.css'),/\.shot-instruction\s*\{[^}]*color:\s*#b70019/);
+});
+
+test('actual guide progression receipts retain same public source, real backup and file chooser/restore without synthetic native dialog',()=>{
+ for(const d of ['desktop','mobile']){
+  const receipt=JSON.parse(read('sop/assets/progression-'+d+'.json'));
+  assert.equal(receipt.appSHA,createHash('sha256').update(readFileSync(new URL('index.single.html',root))).digest('hex'));
+  assert.equal(receipt.presetSHA,'e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0');
+  assert.equal(receipt.device,d);assert.equal(receipt.publicPresetOnly,true);assert.equal(receipt.selectedColor,'#f3dea0');
+  assert.match(receipt.actualDownloadSHA,/^[a-f0-9]{64}$/);assert.ok(receipt.actualDownloadBytes>0);
+  assert.equal(receipt.downloadFilename,'gas_lookup_full_config.json');assert.equal(receipt.actualNativeFileChooser,true);
+  assert.equal(receipt.actualExportDialog,'已完成匯出。');assert.equal(receipt.actualImportDialog,'已匯入並覆蓋');
+  assert.equal(receipt.actualRestoredValue,true);assert.equal(receipt.actualExactOriginalText,true);assert.equal(receipt.actualNativeDialogNotScreenshot,true);
+  if(d==='mobile'){
+   const reuse=receipt.restoreResultSameImageAsColorResult;
+   assert.equal(createHash('sha256').update(readFileSync(new URL('sop/assets/'+reuse.existingFilename,root))).digest('hex'),reuse.sha256);
+   const manifest=JSON.parse(read('sop/assets/context-mobile.json')),actual=manifest.records.find(v=>v.filename===reuse.existingFilename);
+   assert.equal(actual.state,'field-color-result');
+   assert.deepEqual(actual.marks[0].sourceRect,reuse.actualRestoreMark.sourceRect);
+  }
+ }
+ assert.match(read('sop/index.html'),/沒有製作假的選檔視窗/);
 });

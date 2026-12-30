@@ -1,0 +1,16 @@
+{
+  "appSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "presetSHA": "e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0",
+  "device": "desktop",
+  "publicPresetOnly": true,
+  "selectedColor": "#f3dea0",
+  "downloadFilename": "gas_lookup_full_config.json",
+  "actualDownloadSHA": "c818825f943d18db9e24daa8a13ae5eefa3eabf6ff4ec2423b76c3deea7719d5",
+  "actualDownloadBytes": 188110,
+  "actualNativeFileChooser": true,
+  "actualExportDialog": "已完成匯出。",
+  "actualImportDialog": "已匯入並覆蓋",
+  "actualRestoredValue": true,
+  "actualExactOriginalText": true,
+  "actualNativeDialogNotScreenshot": true
+}

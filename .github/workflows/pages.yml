@@ -57,12 +57,20 @@ jobs:
         env:
           SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-desktop-*.png') == '' && format('{0}/appendix-desktop', runner.temp) || '' }}
           CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'synthetic-sop-capture') }}
+          SOP_GUIDE_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/clear-screenshot-actions' && format('{0}/guide-desktop-review', runner.temp) || '' }}
+          SOP_GUIDE_CAPTURE_IDS: 'desktop-03-03,desktop-06-03'
         run: |
           set -o pipefail
           if [ "$CAPTURE_REQUESTED" = true ]; then
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/guide-progression.mjs 2>&1 | tee "$RUNNER_TEMP/guide-progression.log" || {
+            printf '### Guide progression failed\nExpected: actual colored public preset, download, file chooser and precise restoration.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/guide-progression.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/field-manager-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-manager.log" || {
             printf '### Field manager failed\nExpected: pointer/keyboard reorder, independent type, unknown state and exact legacy persistence.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/field-manager.log" >> "$GITHUB_STEP_SUMMARY"
@@ -112,6 +120,14 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sop/*.png
           if-no-files-found: error
           retention-days: 1
+      - name: Upload real desktop guide instructions review
+        if: github.event_name == 'pull_request' && github.head_ref == 'sop/clear-screenshot-actions'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: guide-desktop-review
+          path: ${{ runner.temp }}/guide-desktop-review
+          if-no-files-found: error
+          retention-days: 1
       - name: Actual synthetic desktop appendix control crops
         if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-desktop-*.png') == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -140,7 +156,8 @@ jobs:
         env:
           SOP_MOBILE: '1'
           SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == '' && format('{0}/appendix-mobile', runner.temp) || '' }}
-          GUIDE_REVIEW_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'sop-guide-visual-review') || github.head_ref == 'sop/exact-control-red-boxes') }}
+          SOP_GUIDE_CAPTURE_IDS: ${{ github.head_ref == 'sop/clear-screenshot-actions' && 'mobile-03-03,mobile-06-03' || '' }}
+          GUIDE_REVIEW_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'sop-guide-visual-review') || github.head_ref == 'sop/exact-control-red-boxes' || github.head_ref == 'sop/clear-screenshot-actions') }}
           CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'mobile-sop-capture') || github.head_ref == 'sop/desktop-mobile-annotations') }}
         run: |
           set -o pipefail
@@ -152,6 +169,12 @@ jobs:
             export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
             echo "guide=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/guide-progression.mjs 2>&1 | tee "$RUNNER_TEMP/guide-progression.log" || {
+            printf '### Guide progression failed\nExpected: actual colored public preset, download, file chooser and precise restoration.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/guide-progression.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/field-manager-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-manager.log" || {
             printf '### Field manager failed\nExpected: pointer/keyboard reorder, independent type, unknown state and exact legacy persistence.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/field-manager.log" >> "$GITHUB_STEP_SUMMARY"
