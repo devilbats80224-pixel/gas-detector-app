@@ -227,7 +227,7 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-list{display:grid;gap:8px;margin-top:10px}
 .field-manager-row{
   display:grid;
-  grid-template-columns:minmax(130px,1fr) auto auto auto;
+  grid-template-columns:40px minmax(0,1fr) 112px 40px;
   gap:8px;
   align-items:center;
 }
@@ -239,7 +239,17 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
   border-radius:10px;
   background:#fff;
 }
-.field-manager-row .btn{padding:6px 10px}
+.field-manager-row .btn{padding:5px;min-width:0;min-height:36px}
+.field-manager-row .field-handle{touch-action:none;cursor:grab;font-size:21px;padding:4px}
+.field-manager-row .field-handle:active{cursor:grabbing}
+.field-manager-row .field-kind{min-width:0;width:100%;padding:6px 4px}
+.field-manager-row.dragging{opacity:.65;outline:2px solid #6798bf}
+.field-check{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field-check .ov-check{width:23px;height:23px;min-width:23px;padding:0;accent-color:#1767a3}
+.field-check small{flex-basis:100%;white-space:normal;overflow-wrap:anywhere;color:var(--sub)}
+.field-check .check-reset{padding:4px 8px;font-size:12px}
+@media(max-width:640px){#fieldManagerList .field-manager-row{grid-template-columns:36px minmax(0,1fr) 89px 36px;gap:4px}#fieldManagerList .field-title{padding:6px 4px}#fieldManagerList .field-kind{font-size:13px}}
+
 
 .query-manager-list{display:grid;gap:8px;margin-top:10px}
 .query-manager-row{
@@ -606,7 +616,7 @@ body.modal-open{overflow:hidden}
         <button class="btn" id="btnCloseFieldDeleteModal" type="button">關閉</button>
       </div>
       <div class="card">
-        <div class="small">整欄管理：可新增/刪除欄位、改欄位名稱、調整欄位順序（「氣體」欄固定保留）。</div>
+        <div class="small">拖曳 ≡ 排序，選擇文字輸入或勾選；氣體名稱固定保留。勾選欄位未確認時不代表「否」。</div>
         <div id="fieldManagerList" class="field-manager-list"></div>
         <div class="flex" style="margin-top:8px">
           <input id="newFieldName" type="text" placeholder="新增欄位名稱（例如：備援裝備）"/>
@@ -1478,6 +1488,7 @@ function createEmptyGasRecord(){
     hCard:[],
     principles:[],
     note:'',
+    fieldChecks:{},
     customFields:{}
   };
 }
@@ -1533,6 +1544,7 @@ function normalizeGasRecord(rawRec){
     hCard:normalizeNamedArray(rec.hCard??rec.hcard),
     principles:normalizeNamedArray(rec.principles??rec.principle),
     note:String(rec.note??'').trim(),
+    fieldChecks:normalizeFieldChecks(rec.fieldChecks),
     customFields
   };
 }
@@ -1550,6 +1562,7 @@ function mergeGasRecords(base,extra){
   out.hCard=union(base.hCard,extra.hCard);
   out.principles=union(base.principles,extra.principles);
   out.note=String(base.note||extra.note||'').trim();
+  out.fieldChecks={...normalizeFieldChecks(extra.fieldChecks),...normalizeFieldChecks(base.fieldChecks)};
   const customIds=[...new Set([...Object.keys(base.customFields||{}),...Object.keys(extra.customFields||{})])];
   customIds.forEach(id=>{
     const left=base.customFields?.[id];
@@ -1589,6 +1602,25 @@ function normalizeFieldOrderInternal(incomingOrder,defs,hasIncomingOrder){
   });
   return out;
 }
+function normalizeInputType(id,value){
+  return id!=='gas'&&value==='checkbox'?'checkbox':'text';
+}
+function normalizeFieldChecks(raw){
+  const out={};
+  Object.entries(raw||{}).forEach(([id,v])=>{
+    if(id!=='gas'&&!['__proto__','constructor','prototype'].includes(id)&&(v===true||v===false||v===null))out[id]=v;
+  });
+  return out;
+}
+function checkboxState(rec,id){
+  const explicit=normalizeFieldChecks(rec?.fieldChecks);
+  if(Object.prototype.hasOwnProperty.call(explicit,id))return explicit[id];
+  const raw=rec?.[id]??rec?.customFields?.[id];
+  // Only exact legacy binary values qualify; never infer from prose or blanks.
+  if(raw===true||raw==='是'||raw==='有')return true;
+  if(raw===false||raw==='否'||raw==='無')return false;
+  return null;
+}
 function ensureFieldDefsShape(fieldDefs){
   const defs={};
   Object.entries(BUILTIN_FIELD_META).forEach(([id,meta])=>{
@@ -1597,6 +1629,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||meta.label).trim()||meta.label,
       multi:!!meta.multi,
+      inputType:normalizeInputType(id,incoming.inputType),
       builtin:true
     };
   });
@@ -1608,6 +1641,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||id).trim()||id,
       multi:!!incoming.multi,
+      inputType:normalizeInputType(id,incoming.inputType),
       builtin:false
     };
   });
@@ -1817,6 +1851,12 @@ function formatFieldValueForDisplay(fieldId,value){
   const text=String(value??'').trim();
   return text||'-';
 }
+function formatRecordFieldDisplay(rec,id){
+  const value=formatFieldValueForDisplay(id,getFieldValue(rec,id));
+  if(getFieldDef(id).inputType!=='checkbox')return value;
+  const state=checkboxState(rec,id);
+  return (state===null?'未確認':state?'是':'否')+(value==='-'?'':'（原始內容：'+value+'）');
+}
 function formatFieldValueForInput(fieldId,value){
   if(Array.isArray(value))return value.join('、');
   return String(value??'').trim();
@@ -1940,13 +1980,17 @@ function buildOverviewEditRow(gas,rawRec){
     }
     const value=formatFieldValueForInput(fieldId,getFieldValue(rec,fieldId));
     const label=getFieldLabel(fieldId);
+    if(getFieldDef(fieldId).inputType==='checkbox'){
+      const state=checkboxState(rec,fieldId);
+      return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}"><div class="field-check"><input type="checkbox" class="ov-check" data-field-id="${escapeHtml(fieldId)}" data-state="${state===null?'unknown':String(state)}" aria-label="${escapeHtml(label)}" ${state===true?'checked':''}/><span class="check-label">${state===null?'未確認':state?'是':'否'}</span><button type="button" class="btn check-reset" title="清除勾選狀態">未確認</button>${value?'<small>原始內容：'+escapeHtml(value)+'</small>':''}</div></td>`;
+    }
     const listId=getFieldInputListId(fieldId);
     const listAttr=listId?` list="${listId}"`:'';
     const hint=isFieldMulti(fieldId)?`${label}（多值用逗號或頓號）`:label;
     return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}"><input type="text" class="ov-field" data-field-id="${escapeHtml(fieldId)}" value="${escapeHtml(value)}" placeholder="${escapeHtml(hint)}"${listAttr}/></td>`;
   }).join('');
 
-  return `<tr data-edit-row="1">${cells}<td class="col-op"><button type="button" class="row-del">刪除</button></td></tr>`;
+  return `<tr data-edit-row="1" data-original-gas="${escapeHtml(gas)}">${cells}<td class="col-op"><button type="button" class="row-del">刪除</button></td></tr>`;
 }
 
 function renderTable(){
@@ -1958,7 +2002,7 @@ function renderTable(){
       const rec=normalizeGasRecord(DB.gases[gas]);
       const cells=order.map(fieldId=>{
         if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas">${escapeHtml(gas)}</td>`;
-        const value=formatFieldValueForDisplay(fieldId,getFieldValue(rec,fieldId));
+        const value=formatRecordFieldDisplay(rec,fieldId);
         return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}">${escapeHtml(value)}</td>`;
       }).join('');
       return `<tr>${cells}</tr>`;
@@ -1981,6 +2025,7 @@ function renderTable(){
       <button class="btn" id="btnAddOverviewRow" type="button">新增空白列</button>
       <span class="small">提示：多值欄位可用逗號或頓號分隔；紙帶可用逗號、頓號或空白分隔。</span>
     </div>`;
+  wrap.querySelectorAll(".ov-check").forEach(input=>{input.indeterminate=input.dataset.state==="unknown";});
 }
 
 function setOverviewEditButtons(){
@@ -2001,6 +2046,7 @@ function buildFieldLayoutDraft(){
       id:fieldId,
       label:def.label,
       multi:!!def.multi,
+      inputType:normalizeInputType(fieldId,def.inputType),
       builtin:!!def.builtin
     };
   });
@@ -2014,10 +2060,10 @@ function renderFieldManagerDraft(){
   fieldManagerList.innerHTML=fieldLayoutDraft.map((item,idx)=>{
     const isGas=item.id==='gas';
     return `<div class="field-manager-row" data-field-id="${escapeHtml(item.id)}">
-      <input type="text" class="field-title" data-role="label" value="${escapeHtml(item.label)}" ${isGas?'readonly':''}/>
-      <button type="button" class="btn" data-role="up" ${idx===0?'disabled':''}>上移</button>
-      <button type="button" class="btn" data-role="down" ${idx===fieldLayoutDraft.length-1?'disabled':''}>下移</button>
-      <button type="button" class="btn danger" data-role="remove" ${isGas?'disabled':''}>刪除</button>
+      <button type="button" class="btn field-handle" data-role="handle" aria-label="拖曳排序 ${escapeHtml(item.label)}" title="拖曳排序；鍵盤方向鍵調整">≡</button>
+      <input type="text" class="field-title" data-role="label" aria-label="欄位名稱" value="${escapeHtml(item.label)}" ${isGas?'readonly':''}/>
+      <select class="field-kind" data-role="input-type" aria-label="${escapeHtml(item.label)}輸入方式" ${isGas?'disabled':''}><option value="text" ${item.inputType!=='checkbox'?'selected':''}>文字輸入</option><option value="checkbox" ${item.inputType==='checkbox'?'selected':''}>勾選</option></select>
+      <button type="button" class="btn danger" data-role="remove" aria-label="刪除欄位" title="刪除欄位" ${isGas?'disabled':''}>×</button>
     </div>`;
   }).join('');
 }
@@ -2059,6 +2105,7 @@ async function applyFieldLayoutDraft(){
       id,
       label:label||id,
       multi:!!item.multi,
+      inputType:normalizeInputType(id,item.inputType),
       builtin:isBuiltinFieldId(id)
     });
   });
@@ -2075,6 +2122,7 @@ async function applyFieldLayoutDraft(){
       id,
       label:newDefs[id]?.label||meta.label,
       multi:!!meta.multi,
+      inputType:normalizeInputType(id,newDefs[id]?.inputType),
       builtin:true
     };
   });
@@ -2083,6 +2131,7 @@ async function applyFieldLayoutDraft(){
     newDefs[item.id]={
       id:item.id,
       label:item.label,
+      inputType:normalizeInputType(item.id,item.inputType),
       multi:item.builtin?!!BUILTIN_FIELD_META[item.id]?.multi:!!item.multi,
       builtin:item.builtin
     };
@@ -2100,6 +2149,7 @@ async function applyFieldLayoutDraft(){
       if(rec.customFields&&Object.prototype.hasOwnProperty.call(rec.customFields,id)){
         delete rec.customFields[id];
       }
+      delete rec.fieldChecks[id];
       DB.gases[gas]=rec;
     });
   });
@@ -2570,7 +2620,7 @@ function describeGas(inputName){
     if(fieldId==='gas'){
       return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(gas)}</span>`;
     }
-    const value=formatFieldValueForDisplay(fieldId,getFieldValue(rec,fieldId));
+    const value=formatRecordFieldDisplay(rec,fieldId);
     return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
   }).join('');
 
@@ -3394,6 +3444,48 @@ fieldManagerList.addEventListener('input',e=>{
   const hit=fieldLayoutDraft.find(item=>item.id===fieldId);
   if(hit)hit.label=input.value;
 });
+fieldManagerList.addEventListener('change',e=>{
+  const select=e.target.closest('[data-role="input-type"]');
+  const item=select&&fieldLayoutDraft?.find(v=>v.id===select.closest('.field-manager-row').dataset.fieldId);
+  if(item)item.inputType=normalizeInputType(item.id,select.value);
+});
+fieldManagerList.addEventListener('keydown',e=>{
+  const handle=e.target.closest('[data-role="handle"]');
+  if(!handle||!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  const id=handle.closest('.field-manager-row').dataset.fieldId;
+  const idx=fieldLayoutDraft.findIndex(v=>v.id===id);
+  moveFieldInDraft(idx,e.key==='ArrowUp'?-1:1);
+  renderFieldManagerDraft();
+  [...fieldManagerList.querySelectorAll('.field-manager-row')].find(v=>v.dataset.fieldId===id)?.querySelector('[data-role="handle"]')?.focus();
+});
+let fieldDrag=null;
+fieldManagerList.addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('[data-role="handle"]');
+  if(!handle||e.button!==0)return;
+  const row=handle.closest('.field-manager-row');
+  handle.setPointerCapture(e.pointerId);
+  fieldDrag={id:row.dataset.fieldId,pointer:e.pointerId,row};
+  row.classList.add('dragging');
+});
+fieldManagerList.addEventListener('pointermove',e=>{
+  if(!fieldDrag||fieldDrag.pointer!==e.pointerId)return;
+  const modal=fieldDrag.row.closest('.modal-card');
+  if(!modal)return;
+  const b=modal.getBoundingClientRect();
+  if(e.clientY<b.top+40)modal.scrollTop-=18;
+  if(e.clientY>b.bottom-40)modal.scrollTop+=18;
+});
+fieldManagerList.addEventListener('pointerup',e=>{
+  if(!fieldDrag||fieldDrag.pointer!==e.pointerId)return;
+  const from=fieldLayoutDraft.findIndex(v=>v.id===fieldDrag.id);
+  const candidates=[...fieldManagerList.querySelectorAll('.field-manager-row')];
+  let to=candidates.findIndex(row=>e.clientY<row.getBoundingClientRect().bottom);
+  if(to<0)to=candidates.length-1;
+  fieldDrag.row.classList.remove('dragging');fieldDrag=null;
+  if(from!==to&&from>=0&&to>=0){moveFieldInDraft(from,to-from);renderFieldManagerDraft();}
+});
+fieldManagerList.addEventListener('pointercancel',()=>{fieldDrag?.row.classList.remove('dragging');fieldDrag=null;});
 fieldManagerList.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-role]');
   if(!btn||!fieldLayoutDraft)return;
@@ -3404,8 +3496,7 @@ fieldManagerList.addEventListener('click',e=>{
   if(idx<0)return;
 
   const role=btn.dataset.role;
-  if(role==='up')moveFieldInDraft(idx,-1);
-  if(role==='down')moveFieldInDraft(idx,1);
+  if(role==='handle')return;
   if(role==='remove'){
     if(fieldId==='gas')return;
     fieldLayoutDraft=fieldLayoutDraft.filter(item=>item.id!==fieldId);
@@ -3421,7 +3512,7 @@ btnAddField.addEventListener('click',()=>{
   }
   if(!fieldLayoutDraft)buildFieldLayoutDraft();
   const id=makeFieldId(label);
-  fieldLayoutDraft.push({id,label,multi:false,builtin:false});
+  fieldLayoutDraft.push({id,label,multi:false,inputType:'text',builtin:false});
   newFieldName.value='';
   renderFieldManagerDraft();
 });
@@ -3498,8 +3589,11 @@ btnSaveOverview.addEventListener('click',async ()=>{
       rowValues[fieldId]=parseFieldInput(fieldId,input.value);
     });
 
+    const rowChecks={};
+    row.querySelectorAll('.ov-check').forEach(input=>{if(input.dataset.changed==='true')rowChecks[input.dataset.fieldId]=input.dataset.state==='unknown'?null:input.dataset.state==='true';});
     if(!nextGases[gas]){
-      const base=normalizeGasRecord(DB.gases[gas]||createEmptyGasRecord());
+      const base=normalizeGasRecord(DB.gases[row.dataset.originalGas]||DB.gases[gas]||createEmptyGasRecord());
+      Object.assign(base.fieldChecks,rowChecks);
       Object.keys(rowValues).forEach(fieldId=>{
         setFieldValue(base,fieldId,rowValues[fieldId]);
       });
@@ -3507,6 +3601,7 @@ btnSaveOverview.addEventListener('click',async ()=>{
       return;
     }
 
+    Object.assign(nextGases[gas].fieldChecks,rowChecks);
     Object.keys(rowValues).forEach(fieldId=>{
       const merged=mergeFieldValue(getFieldValue(nextGases[gas],fieldId),rowValues[fieldId],fieldId);
       setFieldValue(nextGases[gas],fieldId,merged);
@@ -3537,8 +3632,16 @@ btnSaveOverview.addEventListener('click',async ()=>{
   alert('資料總覽已更新');
 });
 
+function updateOverviewCheck(input,state){
+  input.dataset.state=state;input.dataset.changed='true';input.checked=state==='true';input.indeterminate=state==='unknown';
+  input.closest('.field-check').querySelector('.check-label').textContent=state==='unknown'?'未確認':state==='true'?'是':'否';
+}
+document.getElementById('tableWrap').addEventListener('change',e=>{
+  if(e.target.matches('.ov-check'))updateOverviewCheck(e.target,e.target.checked?'true':'false');
+});
 document.getElementById('tableWrap').addEventListener('click',e=>{
   if(!isOverviewEditing)return;
+  if(e.target.closest('.check-reset')){updateOverviewCheck(e.target.closest('.field-check').querySelector('.ov-check'),'unknown');return;}
 
   if(e.target.classList.contains('row-del')){
     const tr=e.target.closest('tr[data-edit-row]');
@@ -3552,6 +3655,7 @@ document.getElementById('tableWrap').addEventListener('click',e=>{
     const tailRow=tbody.querySelector('tr.tail-space');
     if(tailRow){
       tailRow.insertAdjacentHTML('beforebegin',buildOverviewEditRow('',createEmptyGasRecord()));
+      tailRow.previousElementSibling.querySelectorAll('.ov-check').forEach(input=>input.indeterminate=true);
     }else{
       tbody.insertAdjacentHTML('beforeend',buildOverviewEditRow('',createEmptyGasRecord()));
     }
