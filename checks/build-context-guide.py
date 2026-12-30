@@ -30,7 +30,12 @@ def figure(num,d,j,e):
     title=html.escape('、'.join(labels))
     out=f'<figure class="shot-panel" data-figure="{id}" data-device="{d}"><div class="capture" data-crop="0,0,{w},{h}" data-source="{w},{h}"><img src="assets/{name}" alt="{title}">'
     rules.append(f'[data-figure="{id}"] .capture{{--crop-width:{w}px;--crop-ratio:{w}/{h}}}\n[data-figure="{id}"] .capture img{{width:100%;left:0%;top:0%}}')
-    plain=len(marks)==1 or any(m.get('passive') for m in marks)
+    # The compact mobile row and create actions occupy a single byte-identical
+    # real screen. Seven separate numbered labels cannot fit its available
+    # blank pixels. Keep all seven exact red outlines, with captions in visual
+    # top-to-bottom/left-to-right order, rather than covering other controls.
+    compact_mobile=d=='mobile' and e['state']=='field-create' and len(marks)==7
+    plain=len(marks)==1 or any(m.get('passive') for m in marks) or compact_mobile
     badges=[((0,0,0,0),(0,0,0,0))]*len(marks) if plain else badge_positions(assets/name,[m['rect'] for m in marks])
     for k,m in enumerate(marks,1):
         x,y,rw,rh=m['rect']
