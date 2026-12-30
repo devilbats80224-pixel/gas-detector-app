@@ -767,11 +767,123 @@
       "sha256": "ee293845ceb5f0d074492ab8131dbd09084ab1a431cdb40f84473e23e950c487"
     },
     {
-      "filename": "context-mobile-field-create-12.png",
+      "filename": "context-mobile-field-create-01.png",
       "state": "field-create",
       "width": 390,
       "height": 664,
       "marks": [
+        {
+          "control": "拖曳排序",
+          "rect": [
+            20,
+            172,
+            42,
+            42
+          ],
+          "sourceRect": [
+            23,
+            175,
+            36,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "輸入方式",
+          "rect": [
+            197,
+            179,
+            95,
+            28
+          ],
+          "sourceRect": [
+            200,
+            182.5,
+            89,
+            21
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "背景色",
+          "rect": [
+            290,
+            172,
+            40,
+            42
+          ],
+          "sourceRect": [
+            293,
+            175,
+            34,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "刪除欄位",
+          "rect": [
+            328,
+            172,
+            42,
+            42
+          ],
+          "sourceRect": [
+            331,
+            175,
+            36,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
         {
           "control": "新增欄位名稱",
           "rect": [
@@ -855,19 +967,28 @@
             true,
             true
           ]
-        },
+        }
+      ],
+      "sha256": "8841306122f98f5a2be3ecfc3720108091669e9355cfa644f3907815a07c7db0"
+    },
+    {
+      "filename": "context-mobile-field-color-03.png",
+      "state": "field-color",
+      "width": 390,
+      "height": 664,
+      "marks": [
         {
-          "control": "拖曳排序",
+          "control": "選擇顏色",
           "rect": [
-            20,
-            172,
-            42,
+            191,
+            221,
+            48,
             42
           ],
           "sourceRect": [
-            23,
-            175,
-            36,
+            194,
+            224,
+            42,
             36
           ],
           "clipRect": [
@@ -885,45 +1006,17 @@
           ]
         },
         {
-          "control": "輸入方式",
+          "control": "無色",
           "rect": [
-            235,
-            179,
-            95,
-            28
-          ],
-          "sourceRect": [
-            238,
-            182.5,
-            89,
-            21
-          ],
-          "clipRect": [
-            0,
-            0,
-            390,
-            664
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "control": "刪除欄位",
-          "rect": [
-            328,
-            172,
-            42,
+            241,
+            221,
+            49,
             42
           ],
           "sourceRect": [
-            331,
-            175,
-            36,
+            244,
+            224,
+            42.6875,
             36
           ],
           "clipRect": [
@@ -941,10 +1034,10 @@
           ]
         }
       ],
-      "sha256": "77087ff82ebfe3dfbf371267fe44f31f8c855e0d8dfeda312830db040c141c56"
+      "sha256": "0be57da69b344d8878dc323efbe1ec19943c85042af721e6c0b1bd97f6694566"
     },
     {
-      "filename": "context-mobile-field-values-14.png",
+      "filename": "context-mobile-field-values-04.png",
       "state": "field-values",
       "width": 390,
       "height": 664,
@@ -1034,7 +1127,7 @@
           ]
         }
       ],
-      "sha256": "f5b006a66dd6585c47affbefa5a538b2e46146712cc4f1ec177456c0dec7b911"
+      "sha256": "37372ce85667414f20372440c2f55305f1f7968c7c8f96c89b9ca35526bd0358"
     },
     {
       "filename": "context-mobile-photo-selection-15.png",

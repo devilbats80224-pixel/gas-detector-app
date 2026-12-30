@@ -44,8 +44,9 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  await shot('field-name','新增欄位名稱','newFieldName');await loc('newFieldName').fill('合成欄位');
  await shot('add-field','新增欄位','btnAddField');await click('btnAddField');
  const row=loc('fieldManagerList').locator('.field-manager-row').filter({has:page.locator('input[value="合成欄位"]')});
- await row.waitFor();await state('field-order',['拖曳排序',row.locator('[data-role="handle"]')],['輸入方式',row.locator('[data-role="input-type"]')],['刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true})]);await capture('field-up','拖曳排序',row.locator('[data-role="handle"]'));await row.locator('[data-role="handle"]').press('ArrowUp');
+ await row.waitFor();await state('field-order',['拖曳排序',row.locator('[data-role="handle"]')],['輸入方式',row.locator('[data-role="input-type"]')],['背景色',row.locator('[data-role="field-color"]')],['刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true})]);await capture('field-up','拖曳排序',row.locator('[data-role="handle"]'));await row.locator('[data-role="handle"]').press('ArrowUp');
  await capture('field-down','輸入方式',row.locator('[data-role="input-type"]'));await row.locator('[data-role="handle"]').press('ArrowDown');
+ await row.locator('[data-role="field-color"]').click();await state('field-color',['選擇顏色',row.locator('[data-role="color-picker"]')],['無色',row.locator('[data-role="clear-color"]')]);await row.locator('[data-role="field-color"]').click();
  await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true}));await row.getByRole('button',{name:'刪除欄位',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
  await shot('field-save','套用欄位設定','btnSaveFieldLayout');

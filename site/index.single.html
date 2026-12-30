@@ -227,7 +227,7 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-list{display:grid;gap:8px;margin-top:10px}
 .field-manager-row{
   display:grid;
-  grid-template-columns:40px minmax(0,1fr) 112px 40px;
+  grid-template-columns:40px minmax(0,1fr) 112px 38px 40px;
   gap:8px;
   align-items:center;
 }
@@ -243,12 +243,18 @@ kbd{background:#eaf1ff;border:1px solid #bdd0f1;border-radius:6px;padding:2px 6p
 .field-manager-row .field-handle{touch-action:none;cursor:grab;font-size:21px;padding:4px}
 .field-manager-row .field-handle:active{cursor:grabbing}
 .field-manager-row .field-kind{min-width:0;width:100%;padding:6px 4px}
+ .field-color-menu{position:relative;min-width:0}
+.field-color-swatch{display:grid;place-items:center;width:100%;min-height:36px;border:1px solid #a2b5cd;border-radius:9px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;background:#fff}
+.field-color-swatch::-webkit-details-marker{display:none}
+.field-color-swatch[data-empty="true"]{background:linear-gradient(135deg,#fff 46%,#b4c3d5 47%,#b4c3d5 53%,#fff 54%);color:#405a76}
+.field-color-choice{position:absolute;right:0;top:calc(100% + 4px);z-index:7;min-width:142px;padding:8px;background:#fff;border:1px solid #b4c3d5;border-radius:9px;box-shadow:0 5px 18px #243a5226;display:flex;align-items:center;gap:8px}
+.field-color-choice input[type="color"]{width:42px;height:36px;min-width:42px;padding:2px;border:1px solid #c8d5e6;border-radius:6px}
 .field-manager-row.dragging{opacity:.65;outline:2px solid #6798bf}
 .field-check{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .field-check .ov-check{width:23px;height:23px;min-width:23px;padding:0;accent-color:#1767a3}
 .field-check small{flex-basis:100%;white-space:normal;overflow-wrap:anywhere;color:var(--sub)}
 .field-check .check-reset{padding:4px 8px;font-size:12px}
-@media(max-width:640px){#fieldManagerList .field-manager-row{grid-template-columns:36px minmax(0,1fr) 89px 36px;gap:4px}#fieldManagerList .field-title{padding:6px 4px}#fieldManagerList .field-kind{font-size:13px}}
+@media(max-width:640px){#fieldManagerList .field-manager-row{grid-template-columns:36px minmax(0,1fr) 89px 34px 36px;gap:4px}#fieldManagerList .field-title{padding:6px 4px}#fieldManagerList .field-kind{font-size:13px}}
 
 
 .query-manager-list{display:grid;gap:8px;margin-top:10px}
@@ -616,7 +622,7 @@ body.modal-open{overflow:hidden}
         <button class="btn" id="btnCloseFieldDeleteModal" type="button">關閉</button>
       </div>
       <div class="card">
-        <div class="small">拖曳 ≡ 排序，選擇文字輸入或勾選；氣體名稱固定保留。勾選欄位未確認時不代表「否」。</div>
+        <div class="small">拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認不代表「否」。</div>
         <div id="fieldManagerList" class="field-manager-list"></div>
         <div class="flex" style="margin-top:8px">
           <input id="newFieldName" type="text" placeholder="新增欄位名稱（例如：備援裝備）"/>
@@ -1602,6 +1608,28 @@ function normalizeFieldOrderInternal(incomingOrder,defs,hasIncomingOrder){
   });
   return out;
 }
+function normalizeFieldColor(value){
+  return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():null;
+}
+function contrastFieldText(color){
+  const rgb=normalizeFieldColor(color);
+  if(!rgb)return '#000000';
+  const values=rgb.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  const luminance=values[0]*.2126+values[1]*.7152+values[2]*.0722;
+  return (luminance+.05)/.05>=1.05/(luminance+.05)?'#000000':'#ffffff';
+}
+function fieldColorStyle(rec,id,gas=''){
+  const def=getFieldDef(id),color=normalizeFieldColor(def.backgroundColor);
+  if(!color)return '';
+  let active=false;
+  if(id==='gas')active=String(gas).trim()!=='';
+  else if(def.inputType==='checkbox')active=checkboxState(rec,id)===true;
+  else{
+    const value=getFieldValue(rec,id);
+    active=Array.isArray(value)?value.length>0:String(value??'').trim()!==''&&String(value).trim()!=='-';
+  }
+  return active?` style="background-color:${color};color:${contrastFieldText(color)}"`:'';
+}
 function normalizeInputType(id,value){
   return id!=='gas'&&value==='checkbox'?'checkbox':'text';
 }
@@ -1629,6 +1657,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||meta.label).trim()||meta.label,
       multi:!!meta.multi,
+      backgroundColor:normalizeFieldColor(incoming.backgroundColor),
       inputType:normalizeInputType(id,incoming.inputType),
       builtin:true
     };
@@ -1641,6 +1670,7 @@ function ensureFieldDefsShape(fieldDefs){
       id,
       label:String(incoming.label||id).trim()||id,
       multi:!!incoming.multi,
+      backgroundColor:normalizeFieldColor(incoming.backgroundColor),
       inputType:normalizeInputType(id,incoming.inputType),
       builtin:false
     };
@@ -2001,9 +2031,9 @@ function renderTable(){
     const rows=getAllGases().map(gas=>{
       const rec=normalizeGasRecord(DB.gases[gas]);
       const cells=order.map(fieldId=>{
-        if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas">${escapeHtml(gas)}</td>`;
+        if(fieldId==='gas')return `<td class="col-gas" data-field-id="gas"${fieldColorStyle(rec,fieldId,gas)}>${escapeHtml(gas)}</td>`;
         const value=formatRecordFieldDisplay(rec,fieldId);
-        return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}">${escapeHtml(value)}</td>`;
+        return `<td class="field-col" data-field-id="${escapeHtml(fieldId)}"${fieldColorStyle(rec,fieldId)}>${escapeHtml(value)}</td>`;
       }).join('');
       return `<tr>${cells}</tr>`;
     }).join('');
@@ -2046,6 +2076,7 @@ function buildFieldLayoutDraft(){
       id:fieldId,
       label:def.label,
       multi:!!def.multi,
+      backgroundColor:normalizeFieldColor(def.backgroundColor),
       inputType:normalizeInputType(fieldId,def.inputType),
       builtin:!!def.builtin
     };
@@ -2059,10 +2090,12 @@ function renderFieldManagerDraft(){
 
   fieldManagerList.innerHTML=fieldLayoutDraft.map((item,idx)=>{
     const isGas=item.id==='gas';
+    const color=normalizeFieldColor(item.backgroundColor);
     return `<div class="field-manager-row" data-field-id="${escapeHtml(item.id)}">
       <button type="button" class="btn field-handle" data-role="handle" aria-label="拖曳排序 ${escapeHtml(item.label)}" title="拖曳排序；鍵盤方向鍵調整">≡</button>
       <input type="text" class="field-title" data-role="label" aria-label="欄位名稱" value="${escapeHtml(item.label)}" ${isGas?'readonly':''}/>
       <select class="field-kind" data-role="input-type" aria-label="${escapeHtml(item.label)}輸入方式" ${isGas?'disabled':''}><option value="text" ${item.inputType!=='checkbox'?'selected':''}>文字輸入</option><option value="checkbox" ${item.inputType==='checkbox'?'selected':''}>勾選</option></select>
+      <details class="field-color-menu"><summary class="field-color-swatch" data-role="field-color" data-empty="${!color}" aria-label="${escapeHtml(item.label)}背景色" title="背景色" ${color?`style="background-color:${color};color:${contrastFieldText(color)}"`:''}>${color?'●':'／'}</summary><div class="field-color-choice"><input type="color" data-role="color-picker" aria-label="${escapeHtml(item.label)}選色" value="${color||'#dbeafe'}"/><button type="button" class="btn" data-role="clear-color" aria-label="無色">無色</button></div></details>
       <button type="button" class="btn danger" data-role="remove" aria-label="刪除欄位" title="刪除欄位" ${isGas?'disabled':''}>×</button>
     </div>`;
   }).join('');
@@ -2105,6 +2138,7 @@ async function applyFieldLayoutDraft(){
       id,
       label:label||id,
       multi:!!item.multi,
+      backgroundColor:normalizeFieldColor(item.backgroundColor),
       inputType:normalizeInputType(id,item.inputType),
       builtin:isBuiltinFieldId(id)
     });
@@ -2122,6 +2156,7 @@ async function applyFieldLayoutDraft(){
       id,
       label:newDefs[id]?.label||meta.label,
       multi:!!meta.multi,
+      backgroundColor:normalizeFieldColor(newDefs[id]?.backgroundColor),
       inputType:normalizeInputType(id,newDefs[id]?.inputType),
       builtin:true
     };
@@ -2131,6 +2166,7 @@ async function applyFieldLayoutDraft(){
     newDefs[item.id]={
       id:item.id,
       label:item.label,
+      backgroundColor:normalizeFieldColor(item.backgroundColor),
       inputType:normalizeInputType(item.id,item.inputType),
       multi:item.builtin?!!BUILTIN_FIELD_META[item.id]?.multi:!!item.multi,
       builtin:item.builtin
@@ -2618,10 +2654,10 @@ function describeGas(inputName){
   const rec=normalizeGasRecord(DB.gases[gas]);
   const badges=getQueryVisibleFieldIds().map(fieldId=>{
     if(fieldId==='gas'){
-      return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(gas)}</span>`;
+      return `<span class="badge" data-field-id="gas"${fieldColorStyle(rec,fieldId,gas)}>${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(gas)}</span>`;
     }
     const value=formatRecordFieldDisplay(rec,fieldId);
-    return `<span class="badge">${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
+    return `<span class="badge" data-field-id="${escapeHtml(fieldId)}"${fieldColorStyle(rec,fieldId)}>${escapeHtml(getFieldLabel(fieldId))}：${escapeHtml(value)}</span>`;
   }).join('');
 
   const others=computeOtherGases(gas,rec);
@@ -3436,6 +3472,12 @@ btnClearImgs.addEventListener('click',async ()=>{
 });
 
 fieldManagerList.addEventListener('input',e=>{
+  const picker=e.target.closest('input[data-role="color-picker"]');
+  if(picker&&fieldLayoutDraft){
+    const row=picker.closest('.field-manager-row'),item=fieldLayoutDraft.find(v=>v.id===row.dataset.fieldId);
+    if(item){item.backgroundColor=normalizeFieldColor(picker.value);const swatch=row.querySelector('[data-role="field-color"]');swatch.dataset.empty=String(!item.backgroundColor);swatch.style.backgroundColor=item.backgroundColor||'';swatch.style.color=item.backgroundColor?contrastFieldText(item.backgroundColor):'';swatch.textContent=item.backgroundColor?'●':'／';}
+    return;
+  }
   const input=e.target.closest('input[data-role="label"]');
   if(!input||!fieldLayoutDraft)return;
   const row=input.closest('.field-manager-row');
@@ -3444,6 +3486,9 @@ fieldManagerList.addEventListener('input',e=>{
   const hit=fieldLayoutDraft.find(item=>item.id===fieldId);
   if(hit)hit.label=input.value;
 });
+fieldManagerList.addEventListener('toggle',e=>{
+  if(e.target.matches('.field-color-menu')&&e.target.open)fieldManagerList.querySelectorAll('.field-color-menu[open]').forEach(menu=>{if(menu!==e.target)menu.open=false;});
+},true);
 fieldManagerList.addEventListener('change',e=>{
   const select=e.target.closest('[data-role="input-type"]');
   const item=select&&fieldLayoutDraft?.find(v=>v.id===select.closest('.field-manager-row').dataset.fieldId);
@@ -3497,6 +3542,7 @@ fieldManagerList.addEventListener('click',e=>{
 
   const role=btn.dataset.role;
   if(role==='handle')return;
+  if(role==='clear-color'){fieldLayoutDraft[idx].backgroundColor=null;renderFieldManagerDraft();return;}
   if(role==='remove'){
     if(fieldId==='gas')return;
     fieldLayoutDraft=fieldLayoutDraft.filter(item=>item.id!==fieldId);
@@ -3512,7 +3558,7 @@ btnAddField.addEventListener('click',()=>{
   }
   if(!fieldLayoutDraft)buildFieldLayoutDraft();
   const id=makeFieldId(label);
-  fieldLayoutDraft.push({id,label,multi:false,inputType:'text',builtin:false});
+  fieldLayoutDraft.push({id,label,multi:false,inputType:'text',backgroundColor:null,builtin:false});
   newFieldName.value='';
   renderFieldManagerDraft();
 });

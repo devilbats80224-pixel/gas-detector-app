@@ -758,7 +758,7 @@
       "sha256": "add78e7c9b0472830d42ea734f7ba6e5aba9790d1a2522c57bb706158a42b413"
     },
     {
-      "filename": "context-desktop-field-create-11.png",
+      "filename": "context-desktop-field-create-01.png",
       "state": "field-create",
       "width": 1100,
       "height": 900,
@@ -848,10 +848,10 @@
           ]
         }
       ],
-      "sha256": "229d4df17f9eb71507d10064eadc44329c276de09de1440df839c79ef9e9885f"
+      "sha256": "36f21dd176801114c7920ff232488f954a199cc69ae56a549dfed7f822fac0f9"
     },
     {
-      "filename": "context-desktop-field-order-12.png",
+      "filename": "context-desktop-field-order-02.png",
       "state": "field-order",
       "width": 1100,
       "height": 900,
@@ -887,16 +887,44 @@
         {
           "control": "輸入方式",
           "rect": [
-            817,
+            771,
             191,
             118,
             40
           ],
           "sourceRect": [
-            820,
+            774,
             194.5,
             112,
             33
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "背景色",
+          "rect": [
+            891,
+            190,
+            44,
+            42
+          ],
+          "sourceRect": [
+            894,
+            193,
+            38,
+            36
           ],
           "clipRect": [
             91,
@@ -969,10 +997,75 @@
           ]
         }
       ],
-      "sha256": "7a549643bb050339c892d6bbc9a2fcd83eef4b342fc907c780169170c9ca55d3"
+      "sha256": "8f90629da60aedd016009bd5ed8f36d342bf440162655d94a40cb3b5ec19998b"
     },
     {
-      "filename": "context-desktop-field-values-13.png",
+      "filename": "context-desktop-field-color-03.png",
+      "state": "field-color",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "選擇顏色",
+          "rect": [
+            796,
+            239,
+            48,
+            42
+          ],
+          "sourceRect": [
+            799,
+            242,
+            42,
+            36
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "無色",
+          "rect": [
+            846,
+            239,
+            44,
+            42
+          ],
+          "sourceRect": [
+            849,
+            242,
+            38,
+            36
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "3f8ed60569e80a607dcf3657047f0a4ca7fe78c36157390cb757985d1550d092"
+    },
+    {
+      "filename": "context-desktop-field-values-04.png",
       "state": "field-values",
       "width": 1100,
       "height": 900,
@@ -1034,7 +1127,7 @@
           ]
         }
       ],
-      "sha256": "9e62228c5fc63ecd26b0d7c70471dc93873fed9d1c103fa630be1b9f983bfcdf"
+      "sha256": "6d256d1dc9477015f94b90bb76484af0d2a0e48977f605603e2778489de61047"
     },
     {
       "filename": "context-desktop-photo-selection-15.png",
