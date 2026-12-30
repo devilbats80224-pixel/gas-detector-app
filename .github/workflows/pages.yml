@@ -21,7 +21,7 @@ jobs:
       - name: Source regression and deployable files
         run: |
           set -o pipefail
-          node --test checks/source.test.mjs 2>&1 | tee "$RUNNER_TEMP/source.log" || {
+          node --test checks/source.test.mjs checks/field-manager.test.mjs 2>&1 | tee "$RUNNER_TEMP/source.log" || {
             printf '### Source regression failed\nExpected: checked standalone bundles, protected data, local storage compatibility.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/source.log" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
@@ -63,6 +63,12 @@ jobs:
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/field-manager-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-manager.log" || {
+            printf '### Field manager failed\nExpected: pointer/keyboard reorder, independent type, unknown state and exact legacy persistence.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-manager.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
@@ -80,6 +86,12 @@ jobs:
           SOP_ANDROID: '1'
         run: |
           set -o pipefail
+          node checks/field-manager-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-manager.log" || {
+            printf '### Field manager failed\nExpected: pointer/keyboard reorder, independent type, unknown state and exact legacy persistence.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-manager.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
@@ -140,6 +152,12 @@ jobs:
             export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
             echo "guide=true" >> "$GITHUB_OUTPUT"
           fi
+          node checks/field-manager-browser.mjs 2>&1 | tee "$RUNNER_TEMP/field-manager.log" || {
+            printf '### Field manager failed\nExpected: pointer/keyboard reorder, independent type, unknown state and exact legacy persistence.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/field-manager.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
           node checks/recycle-browser.mjs 2>&1 | tee "$RUNNER_TEMP/recycle.log" || {
             printf '### Recycle regression failed\nExpected: isolated local deletion, reload, restore, confirmation and stale import guard.\nActual / first failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/recycle.log" >> "$GITHUB_STEP_SUMMARY"
