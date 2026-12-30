@@ -5,11 +5,11 @@
       "file": "assets/context-desktop-main-start-01.png",
       "rows": [
         {
-          "label": "1 輸入 HNO3",
+          "label": "1 輸入要查詢的氣體",
           "rect": [
             412,
             94,
-            111,
+            163,
             23
           ],
           "sourceRect": [
@@ -24,11 +24,11 @@
           "font": 17
         },
         {
-          "label": "2 按查詢",
+          "label": "2 查詢氣體偵測資料",
           "rect": [
             70,
             442,
-            78,
+            163,
             23
           ],
           "sourceRect": [
@@ -54,11 +54,11 @@
       "file": "assets/context-mobile-main-start-01.png",
       "rows": [
         {
-          "label": "1 輸入 HNO3",
+          "label": "1 輸入要查詢的氣體",
           "rect": [
             76,
             87,
-            98,
+            145,
             21
           ],
           "sourceRect": [
@@ -73,11 +73,11 @@
           "font": 15
         },
         {
-          "label": "2 按查詢",
+          "label": "2 查詢氣體偵測資料",
           "rect": [
-            25,
-            446,
-            70,
+            82,
+            361,
+            145,
             21
           ],
           "sourceRect": [
@@ -86,8 +86,8 @@
             286,
             50
           ],
-          "side": "bottom",
-          "gap": 6,
+          "side": "top",
+          "gap": 8,
           "mode": "blank",
           "font": 15
         }
@@ -133,11 +133,11 @@
       "file": "assets/context-desktop-main-other-03.png",
       "rows": [
         {
-          "label": "1 點開其他關聯",
+          "label": "1 查看其他已知氣體關聯",
           "rect": [
             245,
             521,
-            129,
+            197,
             23
           ],
           "sourceRect": [
@@ -163,11 +163,11 @@
       "file": "assets/context-desktop-main-reverse-04.png",
       "rows": [
         {
-          "label": "1 輸入 1-410-070",
+          "label": "1 輸入紙帶料號",
           "rect": [
             112,
             731,
-            160,
+            129,
             23
           ],
           "sourceRect": [
@@ -182,11 +182,11 @@
           "font": 17
         },
         {
-          "label": "2 按反查",
+          "label": "2 依紙帶料號反查",
           "rect": [
             94,
             766,
-            78,
+            146,
             23
           ],
           "sourceRect": [
@@ -261,11 +261,11 @@
       "file": "assets/context-mobile-main-other-03.png",
       "rows": [
         {
-          "label": "1 點開其他關聯",
+          "label": "1 查看其他已知氣體關聯",
           "rect": [
             183,
             418,
-            115,
+            175,
             21
           ],
           "sourceRect": [
@@ -291,11 +291,11 @@
       "file": "assets/context-mobile-main-reverse-04.png",
       "rows": [
         {
-          "label": "1 輸入 1-410-070",
+          "label": "1 輸入紙帶料號",
           "rect": [
             103,
             305,
-            142,
+            115,
             21
           ],
           "sourceRect": [
@@ -310,11 +310,11 @@
           "font": 15
         },
         {
-          "label": "2 按反查",
+          "label": "2 依紙帶料號反查",
           "rect": [
             85,
             340,
-            70,
+            130,
             21
           ],
           "sourceRect": [
@@ -359,11 +359,11 @@
       "file": "assets/context-desktop-main-overview-05.png",
       "rows": [
         {
-          "label": "1 點開總覽",
+          "label": "1 查看全部偵測資料",
           "rect": [
             31,
             817,
-            95,
+            163,
             23
           ],
           "sourceRect": [
@@ -389,11 +389,11 @@
       "file": "assets/context-desktop-main-management-06.png",
       "rows": [
         {
-          "label": "1 改紀錄時按",
+          "label": "1 編輯氣體資料",
           "rect": [
-            410,
+            399,
             817,
-            112,
+            129,
             23
           ],
           "sourceRect": [
@@ -408,11 +408,11 @@
           "font": 17
         },
         {
-          "label": "2 改欄位時按",
+          "label": "2 管理查詢欄位",
           "rect": [
-            528,
+            529,
             799,
-            112,
+            129,
             23
           ],
           "sourceRect": [
@@ -427,11 +427,11 @@
           "font": 17
         },
         {
-          "label": "3 改照片時按",
+          "label": "3 管理關聯照片",
           "rect": [
-            641,
+            660,
             799,
-            112,
+            129,
             23
           ],
           "sourceRect": [
@@ -446,11 +446,11 @@
           "font": 17
         },
         {
-          "label": "4 先匯出 JSON",
+          "label": "4 備份目前設定",
           "rect": [
-            756,
+            791,
             799,
-            128,
+            129,
             23
           ],
           "sourceRect": [
@@ -465,11 +465,11 @@
           "font": 17
         },
         {
-          "label": "5 選備份匯入",
+          "label": "5 選要還原的備份",
           "rect": [
-            885,
+            923,
             799,
-            112,
+            146,
             23
           ],
           "sourceRect": [
@@ -514,11 +514,11 @@
       "file": "assets/context-desktop-backup-ready-03.png",
       "rows": [
         {
-          "label": "1 按匯出完整設定(JSON)",
+          "label": "1 下載完整設定備份",
           "rect": [
             730,
             817,
-            205,
+            163,
             23
           ],
           "sourceRect": [
@@ -544,11 +544,11 @@
       "file": "assets/context-desktop-backup-import-04.png",
       "rows": [
         {
-          "label": "1 按匯入並覆蓋",
+          "label": "1 確認用備份取代設定",
           "rect": [
             895,
             817,
-            129,
+            180,
             23
           ],
           "sourceRect": [
@@ -604,11 +604,11 @@
       "file": "assets/context-mobile-main-overview-05.png",
       "rows": [
         {
-          "label": "1 點開總覽",
+          "label": "1 查看全部偵測資料",
           "rect": [
             19,
             478,
-            85,
+            145,
             21
           ],
           "sourceRect": [
@@ -634,11 +634,11 @@
       "file": "assets/context-mobile-main-management-06.png",
       "rows": [
         {
-          "label": "1 改紀錄時按",
+          "label": "1 編輯氣體資料",
           "rect": [
             160,
             154,
-            100,
+            115,
             21
           ],
           "sourceRect": [
@@ -653,11 +653,11 @@
           "font": 15
         },
         {
-          "label": "2 改欄位時按",
+          "label": "2 管理查詢欄位",
           "rect": [
-            -104,
+            -119,
             243,
-            100,
+            115,
             21
           ],
           "sourceRect": [
@@ -672,11 +672,11 @@
           "font": 15
         },
         {
-          "label": "3 改照片時按",
+          "label": "3 管理關聯照片",
           "rect": [
-            -104,
+            -119,
             295,
-            100,
+            115,
             21
           ],
           "sourceRect": [
@@ -691,11 +691,11 @@
           "font": 15
         },
         {
-          "label": "4 先匯出 JSON",
+          "label": "4 備份目前設定",
           "rect": [
-            -117,
+            -119,
             347,
-            113,
+            115,
             21
           ],
           "sourceRect": [
@@ -710,11 +710,11 @@
           "font": 15
         },
         {
-          "label": "5 選備份匯入",
+          "label": "5 選要還原的備份",
           "rect": [
             70,
             493,
-            100,
+            130,
             21
           ],
           "sourceRect": [
@@ -731,7 +731,7 @@
         {
           "label": "6 需要時還原預設",
           "rect": [
-            172,
+            202,
             489,
             130,
             21
@@ -749,7 +749,7 @@
         }
       ],
       "margin": [
-        117,
+        119,
         0,
         0,
         0
@@ -759,11 +759,11 @@
       "file": "assets/context-mobile-backup-ready-03.png",
       "rows": [
         {
-          "label": "1 按匯出完整設定(JSON)",
+          "label": "1 下載完整設定備份",
           "rect": [
-            -186,
+            -149,
             514,
-            182,
+            145,
             21
           ],
           "sourceRect": [
@@ -779,7 +779,7 @@
         }
       ],
       "margin": [
-        186,
+        149,
         0,
         0,
         0
@@ -789,11 +789,11 @@
       "file": "assets/context-mobile-backup-import-04.png",
       "rows": [
         {
-          "label": "1 按匯入並覆蓋",
+          "label": "1 確認用備份取代設定",
           "rect": [
-            25,
-            608,
-            115,
+            -164,
+            566,
+            160,
             21
           ],
           "sourceRect": [
@@ -802,14 +802,14 @@
             350,
             50
           ],
-          "side": "bottom",
-          "gap": 6,
-          "mode": "blank",
+          "side": "left",
+          "gap": 20,
+          "mode": "margin",
           "font": 15
         }
       ],
       "margin": [
-        0,
+        164,
         0,
         0,
         0
@@ -868,11 +868,11 @@
           "font": 17
         },
         {
-          "label": "2 按 Open／開啟",
+          "label": "2 開啟所選備份檔",
           "rect": [
-            1187,
+            1189,
             927,
-            145,
+            146,
             23
           ],
           "sourceRect": [
@@ -898,11 +898,11 @@
       "file": "assets/context-desktop-query-actions-07.png",
       "rows": [
         {
-          "label": "1 清空查詢",
+          "label": "1 清除已輸入的查詢",
           "rect": [
-            95,
+            94,
             96,
-            95,
+            163,
             23
           ],
           "sourceRect": [
@@ -917,7 +917,7 @@
           "font": 17
         },
         {
-          "label": "2 開啟查詢管理",
+          "label": "2 管理查詢顯示",
           "rect": [
             236,
             161,
@@ -966,11 +966,11 @@
           "font": 17
         },
         {
-          "label": "2 拖曳字體大小",
+          "label": "2 調整查詢文字大小",
           "rect": [
-            199,
+            198,
             636,
-            129,
+            163,
             23
           ],
           "sourceRect": [
@@ -985,11 +985,11 @@
           "font": 17
         },
         {
-          "label": "3 重設字體",
+          "label": "3 恢復預設文字大小",
           "rect": [
-            516,
+            514,
             576,
-            95,
+            163,
             23
           ],
           "sourceRect": [
@@ -1034,11 +1034,11 @@
       "file": "assets/context-mobile-query-actions-07.png",
       "rows": [
         {
-          "label": "1 清空查詢",
+          "label": "1 清除已輸入的查詢",
           "rect": [
-            226,
+            166,
             278,
-            85,
+            145,
             21
           ],
           "sourceRect": [
@@ -1053,7 +1053,7 @@
           "font": 15
         },
         {
-          "label": "2 開啟查詢管理",
+          "label": "2 管理查詢顯示",
           "rect": [
             58,
             454,
@@ -1102,11 +1102,11 @@
           "font": 15
         },
         {
-          "label": "2 拖曳字體大小",
+          "label": "2 調整查詢文字大小",
           "rect": [
             124,
             473,
-            115,
+            145,
             21
           ],
           "sourceRect": [
@@ -1121,11 +1121,11 @@
           "font": 15
         },
         {
-          "label": "3 重設字體",
+          "label": "3 恢復預設文字大小",
           "rect": [
             85,
             577,
-            85,
+            145,
             21
           ],
           "sourceRect": [
@@ -1170,11 +1170,11 @@
       "file": "assets/context-desktop-overview-actions-09.png",
       "rows": [
         {
-          "label": "1 新增一列",
+          "label": "1 新增一筆氣體資料",
           "rect": [
             43,
             865,
-            95,
+            163,
             23
           ],
           "sourceRect": [
@@ -1268,11 +1268,11 @@
       "file": "assets/context-mobile-overview-actions-09.png",
       "rows": [
         {
-          "label": "1 新增一列",
+          "label": "1 新增一筆氣體資料",
           "rect": [
             79,
             543,
-            85,
+            145,
             21
           ],
           "sourceRect": [
@@ -1377,11 +1377,11 @@
       "file": "assets/context-desktop-field-create-01.png",
       "rows": [
         {
-          "label": "1 輸入欄名",
+          "label": "1 填寫新欄位名稱",
           "rect": [
             340,
             372,
-            95,
+            146,
             23
           ],
           "sourceRect": [
@@ -1396,11 +1396,11 @@
           "font": 17
         },
         {
-          "label": "2 新增欄位",
+          "label": "2 加入查詢資料欄位",
           "rect": [
             136,
             475,
-            95,
+            163,
             23
           ],
           "sourceRect": [
@@ -1415,11 +1415,11 @@
           "font": 17
         },
         {
-          "label": "3 套用設定",
+          "label": "3 儲存並套用欄位設定",
           "rect": [
             323,
             406,
-            95,
+            180,
             23
           ],
           "sourceRect": [
@@ -1464,11 +1464,11 @@
           "font": 17
         },
         {
-          "label": "2 選文字／勾選",
+          "label": "2 選擇欄位輸入方式",
           "rect": [
-            636,
+            602,
             198,
-            129,
+            163,
             23
           ],
           "sourceRect": [
@@ -1483,11 +1483,11 @@
           "font": 17
         },
         {
-          "label": "3 點色塊",
+          "label": "3 設定欄位背景色",
           "rect": [
-            816,
-            133,
-            78,
+            862,
+            122,
+            146,
             23
           ],
           "sourceRect": [
@@ -1497,16 +1497,16 @@
             42
           ],
           "side": "top",
-          "gap": 34,
+          "gap": 45,
           "mode": "blank",
           "font": 17
         },
         {
-          "label": "4 按 × 刪欄",
+          "label": "4 移除不需的欄位",
           "rect": [
-            894,
-            109,
-            115,
+            1104,
+            199,
+            146,
             23
           ],
           "sourceRect": [
@@ -1515,9 +1515,9 @@
             46,
             42
           ],
-          "side": "top",
-          "gap": 58,
-          "mode": "blank",
+          "side": "right",
+          "gap": 117,
+          "mode": "margin",
           "font": 17
         },
         {
@@ -1543,7 +1543,7 @@
       "margin": [
         136,
         0,
-        0,
+        150,
         0
       ]
     },
@@ -1570,11 +1570,11 @@
           "font": 17
         },
         {
-          "label": "2 按無色清除",
+          "label": "2 清除欄位背景色",
           "rect": [
-            845,
+            829,
             326,
-            112,
+            146,
             23
           ],
           "sourceRect": [
@@ -1668,11 +1668,11 @@
           "font": 17
         },
         {
-          "label": "2 套用設定",
+          "label": "2 儲存並套用欄位設定",
           "rect": [
             323,
             394,
-            95,
+            180,
             23
           ],
           "sourceRect": [
@@ -1747,11 +1747,11 @@
           "font": 15
         },
         {
-          "label": "2 選文字／勾選",
+          "label": "2 選擇欄位輸入方式",
           "rect": [
             196,
             100,
-            115,
+            145,
             21
           ],
           "sourceRect": [
@@ -1766,11 +1766,11 @@
           "font": 15
         },
         {
-          "label": "3 點色塊",
+          "label": "3 設定欄位背景色",
           "rect": [
-            216,
-            157,
-            70,
+            394,
+            182,
+            130,
             21
           ],
           "sourceRect": [
@@ -1779,17 +1779,17 @@
             40,
             42
           ],
-          "side": "left",
-          "gap": 4,
-          "mode": "blank",
+          "side": "right",
+          "gap": 60,
+          "mode": "margin",
           "font": 15
         },
         {
-          "label": "4 按 × 刪欄",
+          "label": "4 移除不需的欄位",
           "rect": [
             394,
-            182,
-            102,
+            206,
+            130,
             21
           ],
           "sourceRect": [
@@ -1804,11 +1804,11 @@
           "font": 15
         },
         {
-          "label": "5 輸入欄名",
+          "label": "5 填寫新欄位名稱",
           "rect": [
             256,
             358,
-            85,
+            130,
             21
           ],
           "sourceRect": [
@@ -1823,11 +1823,11 @@
           "font": 15
         },
         {
-          "label": "6 新增欄位",
+          "label": "6 加入查詢資料欄位",
           "rect": [
             58,
             468,
-            85,
+            145,
             21
           ],
           "sourceRect": [
@@ -1842,11 +1842,11 @@
           "font": 15
         },
         {
-          "label": "7 套用設定",
+          "label": "7 儲存並套用欄位設定",
           "rect": [
-            242,
-            387,
-            85,
+            205,
+            468,
+            160,
             21
           ],
           "sourceRect": [
@@ -1855,8 +1855,8 @@
             123,
             50
           ],
-          "side": "right",
-          "gap": 2,
+          "side": "bottom",
+          "gap": 58,
           "mode": "blank",
           "font": 15
         }
@@ -1864,7 +1864,7 @@
       "margin": [
         121,
         0,
-        106,
+        134,
         0
       ]
     },
@@ -1891,11 +1891,11 @@
           "font": 15
         },
         {
-          "label": "2 按無色清除",
+          "label": "2 清除欄位背景色",
           "rect": [
             394,
             255,
-            100,
+            130,
             21
           ],
           "sourceRect": [
@@ -1913,7 +1913,7 @@
       "margin": [
         0,
         0,
-        104,
+        134,
         0
       ]
     },
@@ -2008,11 +2008,11 @@
           "font": 15
         },
         {
-          "label": "2 套用設定",
+          "label": "2 儲存並套用欄位設定",
           "rect": [
-            242,
-            384,
-            85,
+            118,
+            468,
+            160,
             21
           ],
           "sourceRect": [
@@ -2021,8 +2021,8 @@
             123,
             50
           ],
-          "side": "right",
-          "gap": 2,
+          "side": "bottom",
+          "gap": 58,
           "mode": "blank",
           "font": 15
         }
@@ -2068,11 +2068,11 @@
       "file": "assets/context-desktop-photo-selection-15.png",
       "rows": [
         {
-          "label": "1 選欄位",
+          "label": "1 選擇照片要關聯的欄位",
           "rect": [
             94,
             133,
-            78,
+            197,
             23
           ],
           "sourceRect": [
@@ -2125,11 +2125,11 @@
           "font": 17
         },
         {
-          "label": "4 選本機照片",
+          "label": "4 選擇要關聯的照片",
           "rect": [
             124,
             223,
-            112,
+            163,
             23
           ],
           "sourceRect": [
@@ -2223,11 +2223,11 @@
       "file": "assets/context-mobile-photo-selection-15.png",
       "rows": [
         {
-          "label": "1 選欄位",
+          "label": "1 選擇照片要關聯的欄位",
           "rect": [
             67,
             77,
-            70,
+            175,
             21
           ],
           "sourceRect": [
@@ -2261,11 +2261,11 @@
           "font": 15
         },
         {
-          "label": "3 選本機照片",
+          "label": "3 選擇要關聯的照片",
           "rect": [
             184,
             219,
-            100,
+            145,
             21
           ],
           "sourceRect": [
