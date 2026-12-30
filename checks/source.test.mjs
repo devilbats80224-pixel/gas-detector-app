@@ -156,16 +156,16 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
  }
 });
 
-test('each real screenshot has numbered controls, a red Chinese action band and directly adjacent next step',()=>{
+test('each real screenshot has numbered controls, plain red Chinese callouts adjacent to each actual control and next step',()=>{
  const sop=read('sop/index.html');
  const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
  assert.ok(figures.length===44);
  for(const [,figure] of figures){
-  assert.match(figure,/<div class="shot-instruction">[^<]*[\u3400-\u9fff]/);
+  assert.doesNotMatch(figure,/class="shot-instruction"/);assert.equal((figure.match(/class="local-red-action"/g)||[]).length,(figure.match(/class="red-box"/g)||[]).length);assert.match(figure,/<span class="local-red-action"[^>]*>[^<]*[\u3400-\u9fff]/);
   assert.match(figure,/<p class="shot-next">[^<]*[\u3400-\u9fff]/);
   assert.doesNotMatch(figure,/data-plain="true"/);
  }
- assert.match(read('sop/guide.css'),/\.shot-instruction\s*\{[^}]*color:\s*#b70019/);
+ assert.match(read('sop/guide.css'),/\.local-red-action\s*\{[^}]*color:\s*#b70019/);
 });
 
 test('actual guide progression receipts retain same public source, real backup and file chooser/restore without synthetic native dialog',()=>{
@@ -198,4 +198,12 @@ test('genuine native backup picker popup and actual selected public backup are s
  const sop=read('sop/index.html');
  for(const e of m.captures){const data=readFileSync(new URL(e.name,dir));assert.equal(createHash('sha256').update(data).digest('hex'),e.sha256);assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[1440,1000]);assert.equal(e.windowTitle,'Open File');assert.ok(sop.includes('native-picker-assets/'+e.name));for(const [label,r] of e.marks){assert.ok(r[0]>=0&&r[1]>=0&&r[0]+r[2]<=1440&&r[1]+r[3]<=1000);assert.ok(sop.includes('data-native-control="'+label+'" data-native-rect="'+r.join(',')+'"'));}}
  assert.match(sop,/真正系統選檔視窗/);
+});
+
+test('local red instructions preserve every original screenshot and exact disjoint source control',()=>{
+ const sop=read('sop/index.html'),r=JSON.parse(read('sop/assets/adjacent-callout-receipt.json'));assert.equal(r.images.length,48);assert.equal(r.images.reduce((n,x)=>n+x.rows.length,0),114);assert.doesNotMatch(sop,/class="shot-instruction"/);
+ const overlap=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
+ for(const image of r.images){const b=readFileSync(new URL('sop/'+image.file,root)),w=b.readUInt32BE(16),h=b.readUInt32BE(20),[l,t,rr,bb]=image.margin;
+  for(const x of image.rows){assert.ok(x.label&&x.rect[0]>=-l&&x.rect[1]>=-t&&x.rect[0]+x.rect[2]<=w+rr&&x.rect[1]+x.rect[3]<=h+bb);for(const y of image.rows){assert.ok(!overlap(x.rect,y.sourceRect));if(x!==y)assert.ok(!overlap(x.rect,y.rect));}if(x.mode==='blank')assert.ok(x.rect[0]>=0&&x.rect[1]>=0&&x.rect[0]+x.rect[2]<=w&&x.rect[1]+x.rect[3]<=h);}
+ }
 });
