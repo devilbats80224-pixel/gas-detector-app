@@ -12,7 +12,7 @@ let browser;try{
  const context=await browser.newContext(android?devices['Pixel 7']:mobile?devices['iPhone 13']:{viewport:{width:1100,height:900}});
  await context.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('data:')||r.request().url().startsWith('blob:')?r.continue():r.abort());
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
- await page.goto(origin);const fixture={gases:{'TEST-01':{waterReactive:'原始條件文字',ignition:'否',detectors:['DET-01'],note:'備註原文'},'TEST-02':{waterReactive:'',ignition:'',detectors:['DET-02']}},fieldOrder:['gas','waterReactive','ignition','detectors','note']};
+ await page.goto(origin);const fixture={gases:{'TEST-01':{waterReactive:'原始條件文字',ignition:'否',detectors:['DET-01'],note:'備註原文'},'TEST-02':{waterReactive:'',ignition:'',detectors:['DET-02']}},fieldDefs:{waterReactive:{label:'禁水性',multi:false},ignition:{label:'發火性',multi:false}},fieldOrder:['gas','waterReactive','ignition','detectors','note']};
  const load=()=>page.locator('#fileIn').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
  await load();await page.waitForFunction(()=>!!DB.gases['TEST-01']);
  await page.locator('#btnFieldDelete').click();
@@ -23,6 +23,7 @@ let browser;try{
  await row('waterReactive').locator('[data-role="input-type"]').selectOption('checkbox');
  await row('detectors').locator('[data-role="input-type"]').selectOption('checkbox');
  assert.equal(await row('ignition').locator('[data-role="input-type"]').inputValue(),'text');
+ await row('waterReactive').scrollIntoViewIfNeeded();
  const from=await row('waterReactive').locator('[data-role="handle"]').boundingBox(),to=await row('ignition').boundingBox();
  if(android){
   const cdp=await context.newCDPSession(page),a={x:from.x+from.width/2,y:from.y+from.height/2},b={x:to.x+to.width/2,y:to.y+to.height*.8};
