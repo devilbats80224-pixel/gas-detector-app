@@ -44,7 +44,10 @@ export async function verifyPublishedLookupGuide(page,site,mobile){
  await click('btnFieldDelete');await loc('fieldDeleteModal').waitFor();
  await state('field-create',['新增欄位名稱','newFieldName'],['新增欄位','btnAddField'],['套用欄位設定','btnSaveFieldLayout']);
  const row=loc('fieldManagerList').locator('.field-manager-row[data-field-id="detectors"]');await row.waitFor();
- await state('field-order',['拖曳排序',row.locator('[data-role="handle"]')],['輸入方式',row.locator('[data-role="input-type"]')],['刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true})]);
+ await state('field-order',['拖曳排序',row.locator('[data-role="handle"]')],['輸入方式',row.locator('[data-role="input-type"]')],['背景色',row.locator('[data-role="field-color"]')],['刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true})]);
+ await row.locator('[data-role="field-color"]').click();
+ await state('field-color',['選擇顏色',row.locator('[data-role="color-picker"]')],['無色',row.locator('[data-role="clear-color"]')]);
+ await row.locator('[data-role="field-color"]').click();
  const choice=loc('deleteFieldRows').locator('select').first();await choice.waitFor();
  await state('field-values',['欄位內容下拉選擇',choice],['刪除所選欄位內容',loc('deleteFieldRows').locator('.btn-delete-value').first()],['關閉欄位管理','btnCloseFieldDeleteModal']);await click('btnCloseFieldDeleteModal');
  await click('btnPhotoManager');await loc('photoModal').waitFor();

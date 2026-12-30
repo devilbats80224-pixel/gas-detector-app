@@ -12,7 +12,7 @@ let browser;try{
  const context=await browser.newContext(android?devices['Pixel 7']:mobile?devices['iPhone 13']:{viewport:{width:1100,height:900}});
  await context.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('data:')||r.request().url().startsWith('blob:')?r.continue():r.abort());
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
- await page.goto(origin);const fixture={gases:{'TEST-01':{waterReactive:'原始條件文字',ignition:'否',detectors:['DET-01'],note:'備註原文'},'TEST-02':{waterReactive:'',ignition:'',detectors:['DET-02']}},fieldDefs:{waterReactive:{label:'禁水性',multi:false},ignition:{label:'發火性',multi:false}},fieldOrder:['gas','waterReactive','ignition','detectors','note']};
+ await page.goto(origin);const fixture={gases:{'TEST-01':{waterReactive:'原始條件文字',ignition:'否',detectors:['DET-01'],note:'備註原文'},'TEST-02':{waterReactive:'',ignition:'',detectors:['DET-02']},'TEST-03':{waterReactive:'',ignition:'',detectors:[],fieldChecks:{waterReactive:true}}},fieldDefs:{waterReactive:{label:'禁水性',multi:false},ignition:{label:'發火性',multi:false}},fieldOrder:['gas','waterReactive','ignition','detectors','note']};
  const load=()=>page.locator('#fileIn').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
  await load();await page.waitForFunction(()=>!!DB.gases['TEST-01']);
  await page.locator('#btnFieldDelete').click();
@@ -20,6 +20,10 @@ let browser;try{
  const order=()=>page.locator('.field-manager-row').evaluateAll(els=>els.map(e=>e.dataset.fieldId));
  assert.deepEqual(await order(),fixture.fieldOrder);
  assert.equal(await row('gas').locator('[data-role="input-type"]').isDisabled(),true);
+ const choose=async(id,color)=>{const r=row(id);await r.locator('[data-role="field-color"]').click();await r.locator('[data-role="color-picker"]').fill(color);await r.locator('[data-role="field-color"]').click();};
+ await choose('gas','#112233');await choose('waterReactive','#001122');await choose('ignition','#f0d010');await choose('note','#a1b2c3');
+ const note=row('note');await note.locator('[data-role="field-color"]').click();await note.locator('[data-role="clear-color"]').click();
+ assert.equal(await note.locator('[data-role="field-color"]').getAttribute('data-empty'),'true');
  await row('waterReactive').locator('[data-role="input-type"]').selectOption('checkbox');
  await row('detectors').locator('[data-role="input-type"]').selectOption('checkbox');
  assert.equal(await row('ignition').locator('[data-role="input-type"]').inputValue(),'text');
@@ -58,16 +62,27 @@ let browser;try{
  assert.equal(stored.a.waterReactive,'原始條件文字');assert.equal(stored.a.ignition,'否');assert.deepEqual(stored.a.detectors,['DET-01']);
  assert.equal(stored.b.fieldChecks.waterReactive,undefined);assert.equal(stored.a.fieldChecks.waterReactive,false);assert.equal(stored.defs.ignition.inputType,'text');
  assert.deepEqual(stored.order,['gas','ignition','detectors','waterReactive','note']);
+ assert.equal(stored.defs.gas.backgroundColor,'#112233');assert.equal(stored.defs.waterReactive.backgroundColor,'#001122');assert.equal(stored.defs.ignition.backgroundColor,'#f0d010');assert.equal(stored.defs.note.backgroundColor,null);
+ async function result(name){await page.locator('#q1').fill(name);await page.locator('#btnSearch').click();return page.locator('#resultGas .result-card');}
+ const bg=(r,id)=>r.locator('[data-field-id="'+id+'"]').evaluate(e=>getComputedStyle(e).backgroundColor);
+ const fg=(r,id)=>r.locator('[data-field-id="'+id+'"]').evaluate(e=>getComputedStyle(e).color);
+ const r1=await result('TEST-01');assert.equal(await bg(r1,'gas'),'rgb(17, 34, 51)');assert.equal(await fg(r1,'gas'),'rgb(255, 255, 255)');
+ assert.equal(await bg(r1,'ignition'),'rgb(240, 208, 16)');assert.equal(await fg(r1,'ignition'),'rgb(0, 0, 0)');
+ assert.notEqual(await bg(r1,'waterReactive'),'rgb(0, 17, 34)');assert.match(await r1.locator('[data-field-id="waterReactive"]').innerText(),/否.*原始條件文字/);
+ const r2=await result('TEST-02');assert.notEqual(await bg(r2,'waterReactive'),'rgb(0, 17, 34)');assert.notEqual(await bg(r2,'ignition'),'rgb(240, 208, 16)');assert.match(await r2.locator('[data-field-id="waterReactive"]').innerText(),/未確認/);
+ const r3=await result('TEST-03');assert.equal(await bg(r3,'waterReactive'),'rgb(0, 17, 34)');assert.match(await r3.locator('[data-field-id="waterReactive"]').innerText(),/是/);
+
  const downloadPromise=page.waitForEvent('download');await page.locator('#btnExportFull').click();
  const download=await downloadPromise,backup=await download.path();assert.ok(backup);
  const roundTrip=JSON.parse(readFileSync(backup,'utf8'));
  assert.equal(roundTrip.db.gases['TEST-01'].fieldChecks.waterReactive,false);
  assert.equal(roundTrip.db.gases['TEST-01'].waterReactive,'原始條件文字');
+ assert.equal(roundTrip.db.fieldDefs.gas.backgroundColor,'#112233');assert.equal(roundTrip.db.fieldDefs.waterReactive.backgroundColor,'#001122');assert.equal(roundTrip.db.fieldDefs.note.backgroundColor,null);
  await page.locator('#fileIn').setInputFiles(backup);
  await page.waitForFunction(()=>DB.gases['TEST-01'].fieldChecks.waterReactive===false);
  await page.locator('#btnFieldDelete').click();await row('waterReactive').locator('[data-role="input-type"]').selectOption('text');await page.locator('#btnSaveFieldLayout').click();
  await page.waitForFunction(()=>DB.fieldDefs.waterReactive.inputType==='text');
  assert.equal(await page.evaluate(()=>DB.gases['TEST-01'].waterReactive),'原始條件文字');
- assert.deepEqual(errors,[]);console.log('FIELD MANAGER PASS: drag, keyboard, independent field type, unknown vs explicit no, exact legacy data, persistence');
+ assert.deepEqual(errors,[]);console.log('FIELD MANAGER PASS: drag, keyboard, independent field type/colors, yes/no/unknown, legible contrast, exact legacy data, persistence');
  await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
