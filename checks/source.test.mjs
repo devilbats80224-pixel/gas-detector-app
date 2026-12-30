@@ -59,12 +59,13 @@ test('actual startup code: blank default never persists; original legacy read an
 
 test('exact paired primary capture provenance, original workflow controls and all current assets',()=>{
  const expected={"desktop":["輸入 1 輸入處","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號輸入處","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"],"mobile":["輸入 1","查詢","查詢結果：氣體、偵測器、CLPX 紙帶與備註","可量測其他氣體","紙帶編號","反查","反查結果：紙帶與關聯氣體","展開資料總覽","編輯資料總覽","欄位管理","照片管理","匯出完整設定(JSON)","匯入並覆蓋","還原預設"]};
- const pins={desktop:'dacf6912999a4b125ac70535e9ac641624b6d93fc9d43ecd3ca64507a017caf3',mobile:'1077eb8ebe3b2e8749cef0520fb1043bd01e36917c0ed26070d972c841e5f190'};
+ const pins={desktop:'c82215aa2acfb6eac34a1faa21b5bbc346dfb35c5c0124498d0396f7bc00aa2e',mobile:'7aaa8410933e7332db15e59fa434f0f6ecac3a6d74e0eea871ef9ca9685682dd'};
  const allFiles=[];
  for(const d of ['desktop','mobile']){
   const bytes=readFileSync(new URL('sop/assets/context-'+d+'.json',root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),pins[d],'exact independently reviewed capture manifest');
   const m=JSON.parse(bytes);assert.equal(m.publicPresetOnly,true);assert.equal(m.presetSHA,'e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0');
+  const fieldCaptures=m.records.filter(e=>e.state.startsWith('field-'));assert.equal(new Set(fieldCaptures.map(e=>e.sha256)).size,fieldCaptures.length,'coalesce byte-identical field manager context, preserve every red-box control');
   const main=m.records.filter(e=>e.state.startsWith('main-'));
   const result=main.filter(e=>e.state==='main-result');assert.equal(result.length,1);assert.equal(result[0].marks.length,1);assert.equal(result[0].marks[0].passive,true);
   if(d==='mobile')for(const state of ['main-result','main-management']){
@@ -98,10 +99,10 @@ test('original reverse index follows exact current source owners, not one stale 
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,8,35).boxes>=80);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,35));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,35));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,35));
+ assert.ok(verifyGuideSource(sop,root,8,33).boxes>=80);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,8,33));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,8,33));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,8,33));
 });
 
 test('mobile query dialog separates accessible header and scrollable body',()=>{
@@ -112,7 +113,7 @@ test('mobile query dialog separates accessible header and scrollable body',()=>{
  assert.match(app,/<div id="queryManagerModal"[^>]*>[\s\S]*?id="btnCloseQueryManagerModal"[\s\S]*?<div class="modal-scroll-body">/);
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),35);});
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["清空查詢 ↻", "查詢管理", "查詢顯示欄位", "查詢結果字體大小", "重設字體", "關閉查詢管理", "新增空白列", "刪除總覽列", "取消編輯", "儲存總覽編輯", "新增欄位名稱", "新增欄位", "拖曳排序", "輸入方式", "刪除欄位", "套用欄位設定", "欄位內容下拉選擇", "刪除所選欄位內容", "關閉欄位管理", "照片管理欄位", "照片管理項目", "照片顯示欄位設定", "選擇本機圖片檔", "刪除單張圖片", "清除目前項目全部照片", "關閉照片管理", "圖片縮小", "圖片放大", "圖片縮放滑桿", "圖片縮放重設", "關閉圖片檢視"]),33);});
 
 test('the grouped management screenshot has an exact action and consequence walkthrough',()=>{
  const sop=read('sop/index.html');for(const label of ['匯出完整設定(JSON)','編輯資料總覽','欄位管理','照片管理','匯入並覆蓋','還原預設'])assert.ok(sop.includes('「'+label+'」'),label);

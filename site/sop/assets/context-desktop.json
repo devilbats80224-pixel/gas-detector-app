@@ -848,7 +848,7 @@
           ]
         }
       ],
-      "sha256": "fdbd4342c3d9b228dc683ea0590881845d20c7cc288af119e8c0633e1d3d5090"
+      "sha256": "229d4df17f9eb71507d10064eadc44329c276de09de1440df839c79ef9e9885f"
     },
     {
       "filename": "context-desktop-field-order-12.png",
@@ -857,18 +857,18 @@
       "height": 900,
       "marks": [
         {
-          "control": "欄位上移",
+          "control": "拖曳排序",
           "rect": [
-            817,
-            191,
-            54,
-            40
+            117,
+            190,
+            46,
+            42
           ],
           "sourceRect": [
-            820,
-            194.5,
-            48,
-            33
+            120,
+            193,
+            40,
+            36
           ],
           "clipRect": [
             91,
@@ -885,17 +885,17 @@
           ]
         },
         {
-          "control": "欄位下移",
+          "control": "輸入方式",
           "rect": [
-            873,
+            817,
             191,
-            54,
+            118,
             40
           ],
           "sourceRect": [
-            876,
+            820,
             194.5,
-            48,
+            112,
             33
           ],
           "clipRect": [
@@ -915,16 +915,44 @@
         {
           "control": "刪除欄位",
           "rect": [
-            929,
-            191,
-            54,
-            40
+            937,
+            190,
+            46,
+            42
           ],
           "sourceRect": [
-            932,
-            194.5,
-            48,
-            33
+            940,
+            193,
+            40,
+            36
+          ],
+          "clipRect": [
+            91,
+            46,
+            1009,
+            854
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "關閉欄位管理",
+          "rect": [
+            934,
+            59,
+            62,
+            43
+          ],
+          "sourceRect": [
+            937,
+            62,
+            56,
+            37
           ],
           "clipRect": [
             91,
@@ -941,7 +969,7 @@
           ]
         }
       ],
-      "sha256": "2d8b0ac5e2d5018ced0299e9eaff989d2c7df9da8ab7b4bf4f1c2d96d517c782"
+      "sha256": "7a549643bb050339c892d6bbc9a2fcd83eef4b342fc907c780169170c9ca55d3"
     },
     {
       "filename": "context-desktop-field-values-13.png",
@@ -1006,44 +1034,7 @@
           ]
         }
       ],
-      "sha256": "b460924bb38dd425d665990856661dffac8a48d584a0a0c93c648493ab22afdd"
-    },
-    {
-      "filename": "context-desktop-field-values-14.png",
-      "state": "field-values",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "關閉欄位管理",
-          "rect": [
-            934,
-            59,
-            62,
-            43
-          ],
-          "sourceRect": [
-            937,
-            62,
-            56,
-            37
-          ],
-          "clipRect": [
-            91,
-            46,
-            1009,
-            854
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        }
-      ],
-      "sha256": "2d8b0ac5e2d5018ced0299e9eaff989d2c7df9da8ab7b4bf4f1c2d96d517c782"
+      "sha256": "9e62228c5fc63ecd26b0d7c70471dc93873fed9d1c103fa630be1b9f983bfcdf"
     },
     {
       "filename": "context-desktop-photo-selection-15.png",

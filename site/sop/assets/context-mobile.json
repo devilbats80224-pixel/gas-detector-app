@@ -776,13 +776,13 @@
           "control": "新增欄位名稱",
           "rect": [
             20,
-            306,
+            304,
             350,
             52
           ],
           "sourceRect": [
             23,
-            309,
+            307,
             344,
             46
           ],
@@ -804,13 +804,13 @@
           "control": "新增欄位",
           "rect": [
             20,
-            362,
+            360,
             94,
             50
           ],
           "sourceRect": [
             23,
-            365,
+            363,
             87.359375,
             44
           ],
@@ -832,51 +832,14 @@
           "control": "套用欄位設定",
           "rect": [
             117,
-            362,
+            360,
             123,
             50
           ],
           "sourceRect": [
             120.359375,
-            365,
+            363,
             116.03125,
-            44
-          ],
-          "clipRect": [
-            0,
-            0,
-            390,
-            664
-          ],
-          "hitCenterVerified": true,
-          "hitInnerCorners": [
-            true,
-            true,
-            true,
-            true
-          ]
-        }
-      ],
-      "sha256": "22d5096dc51690f49cd131632a279a2c752b3f1e70cf6f28c656544b1eb4ea96"
-    },
-    {
-      "filename": "context-mobile-field-order-13.png",
-      "state": "field-order",
-      "width": 390,
-      "height": 664,
-      "marks": [
-        {
-          "control": "欄位上移",
-          "rect": [
-            20,
-            307,
-            350,
-            50
-          ],
-          "sourceRect": [
-            23,
-            310,
-            344,
             44
           ],
           "clipRect": [
@@ -894,18 +857,46 @@
           ]
         },
         {
-          "control": "欄位下移",
+          "control": "拖曳排序",
           "rect": [
             20,
-            359,
-            350,
-            50
+            172,
+            42,
+            42
           ],
           "sourceRect": [
             23,
-            362,
-            344,
-            44
+            175,
+            36,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "輸入方式",
+          "rect": [
+            235,
+            179,
+            95,
+            28
+          ],
+          "sourceRect": [
+            238,
+            182.5,
+            89,
+            21
           ],
           "clipRect": [
             0,
@@ -924,16 +915,16 @@
         {
           "control": "刪除欄位",
           "rect": [
-            20,
-            411,
-            350,
-            50
+            328,
+            172,
+            42,
+            42
           ],
           "sourceRect": [
-            23,
-            414,
-            344,
-            44
+            331,
+            175,
+            36,
+            36
           ],
           "clipRect": [
             0,
@@ -950,7 +941,7 @@
           ]
         }
       ],
-      "sha256": "4fea34ad629ebec47ee6c6eaa379ca1b02498ecb5e41a4567fbb502d7ebbd7f6"
+      "sha256": "77087ff82ebfe3dfbf371267fe44f31f8c855e0d8dfeda312830db040c141c56"
     },
     {
       "filename": "context-mobile-field-values-14.png",
@@ -1043,7 +1034,7 @@
           ]
         }
       ],
-      "sha256": "280d75877da173545929bcce078f6f58319ed42e03b6578f508aa40157909813"
+      "sha256": "f5b006a66dd6585c47affbefa5a538b2e46146712cc4f1ec177456c0dec7b911"
     },
     {
       "filename": "context-mobile-photo-selection-15.png",

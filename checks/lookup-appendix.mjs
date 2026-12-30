@@ -46,7 +46,7 @@ export async function verifyLookupAppendix(page,site,mobile,kind){
  const row=loc('fieldManagerList').locator('.field-manager-row').filter({has:page.locator('input[value="合成欄位"]')});
  await row.waitFor();await state('field-order',['拖曳排序',row.locator('[data-role="handle"]')],['輸入方式',row.locator('[data-role="input-type"]')],['刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true})]);await capture('field-up','拖曳排序',row.locator('[data-role="handle"]'));await row.locator('[data-role="handle"]').press('ArrowUp');
  await capture('field-down','輸入方式',row.locator('[data-role="input-type"]'));await row.locator('[data-role="handle"]').press('ArrowDown');
- await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除',exact:true}));await row.getByRole('button',{name:'刪除',exact:true}).click();
+ await capture('field-remove','刪除欄位',row.getByRole('button',{name:'刪除欄位',exact:true}));await row.getByRole('button',{name:'刪除欄位',exact:true}).click();
  await loc('newFieldName').fill('合成欄位');await click('btnAddField');
  await shot('field-save','套用欄位設定','btnSaveFieldLayout');
  const applied=page.waitForEvent('dialog',d=>d.type()==='alert');await click('btnSaveFieldLayout');assert.equal((await applied).message(),'欄位設定已更新');
