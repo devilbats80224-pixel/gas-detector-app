@@ -6,7 +6,7 @@ def intersects(a,b,pad=0):
     return x<u+W+pad and x+w>u-pad and y<v+H+pad and y+h>v-pad
 
 def badge_positions(path,rects):
-    for size in (16,15,14):
+    for size in (16,15,14,13,12):
         try:return _badge_positions(path,rects,size)
         except ValueError as err:last=err
     raise last

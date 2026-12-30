@@ -155,3 +155,15 @@ test('new recycle SOP screenshots are exact candidate captures with both named a
   assert.match(read('sop/index.html'),new RegExp('recycle-assets/'+m.filename));
  }
 });
+
+test('each real screenshot has numbered controls, a red Chinese action band and directly adjacent next step',()=>{
+ const sop=read('sop/index.html');
+ const figures=[...sop.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];
+ assert.ok(figures.length>=35);
+ for(const [,figure] of figures){
+  assert.match(figure,/<div class="shot-instruction">[^<]*[\u3400-\u9fff]/);
+  assert.match(figure,/<p class="shot-next">[^<]*[\u3400-\u9fff]/);
+  assert.doesNotMatch(figure,/data-plain="true"/);
+ }
+ assert.match(read('sop/guide.css'),/\.shot-instruction\s*\{[^}]*color:\s*#b70019/);
+});
